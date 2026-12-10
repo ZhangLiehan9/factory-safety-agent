@@ -1,0 +1,86 @@
+查询 EVT-0_te21-001。调用 get_event_evidence_d3 后，继续用完整事件 ID 调用 knowledge_base_search。两项工具结果齐备后直接输出完整事件卡，列出原片及区间、模拟工单、知识库来源及三项待核验状态。
+车间安全资产认知-D2验证
+已完成
+Reasoning
+步骤 1
+ 思考：用户请求查询事件 ID EVT-0_te21-001。该 ID 以 EVT- 开头，需执行 EVT 流程：
+调用 get_event_evidence_d3 获取证据与图谱记录；
+同时（或之后）调用 knowledge_base_search 检索知识库，使用完整 event_id；
+待两项工具返回后，直接生成事件卡，须包含原片链接及区间、模拟工单、知识库来源，以及三项待核验状态（许可、视频区间、通道越界）。
+当前无任何工具结果，需立即发起这两个调用。由于两者无依赖关系，可并行执行以提升效率。
+<code> parallel_executor(tasks=[(get_event_evidence_d3, {"event_id": "EVT-0_te21-001"}, "evidence"), (knowledge_base_search, {"query": "EVT-0_te21-001", "index_names": ["车间安全"]}, "kb")]) </code>
+Executed code PYTHON
+parallel_executor(
+tasks
+=
+[(get_event_evidence_d3, {
+"event_id"
+: 
+"EVT-0_te21-001"
+}, 
+"evidence"
+), (knowledge_base_search, {
+"query"
+: 
+"EVT-0_te21-001"
+, 
+"index_names"
+: [
+"车间安全"
+]}, 
+"kb"
+)])
+3 tool calls
+事件卡
+事件 ID：EVT-0_te21-001
+事件 ID
+可见事实：人员沿绿色安全通道区域行走1
+可见事实
+Open 知识库 1: 来源清单.md
+区域 ID：AREA-A
+区域 ID
+原片及区间：播放视频（1.0–8.5 秒）（asset_id: VID-SAFE-0_te21，start_ms: 1000，end_ms: 8500）1
+原片及区间
+播放视频（1.0–8.5 秒）
+VID-SAFE-0_te21
+Open 知识库 1: 来源清单.md
+SOP 版本与条款：v2.0；“人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。”1
+SOP 版本与条款
+Open 知识库 1: 来源清单.md
+工单：WO-20260310-01（模拟档案；有授权，核对齐备（V4））2
+工单
+Open 知识库 2: 工单记录.md
+许可结果：待核验（EVT 流程跳过 D2 模拟许可核验）
+许可结果
+知识库来源：• 来源清单.md1：确认该事件为课程设计模拟材料，视频来自 Mendeley Data xjmtb22pff 官方 test 划分，证据区间 1.0–8.5 来源于 B samples.csv 人工标注（review_status=pending）；关联性质为公开视频片段与模拟档案的模拟关联。• 工单记录.md2：明确工单 WO-20260310-01 对应 EVT-0_te21-001，设备 DEV-A01，授权人张安全员，作业类型为通道巡检。
+知识库来源
+来源清单.md1：确认该事件为课程设计模拟材料，视频来自 Mendeley Data xjmtb22pff 官方 test 划分，证据区间 1.0–8.5 来源于 B samples.csv 人工标注（review_status=pending）；关联性质为公开视频片段与模拟档案的模拟关联。
+Open 知识库 1: 来源清单.md
+1.0–8.5
+工单记录.md2：明确工单 WO-20260310-01 对应 EVT-0_te21-001，设备 DEV-A01，授权人张安全员，作业类型为通道巡检。
+Open 知识库 2: 工单记录.md
+WO-20260310-01
+EVT-0_te21-001
+DEV-A01
+待核验项：• 视频区间 review_status 为 pending1；• 许可未核验（EVT 流程不执行许可查询）；• 通道越界判定为候选（事件类型 walkway_violation 在知识库中归类为“通道越界（不安全）”，但图谱未返回 g.gap_type，仅标注 null，属通道越界候选状态）1
+待核验项
+视频区间 review_status 为 pending1；
+Open 知识库 1: 来源清单.md
+许可未核验（EVT 流程不执行许可查询）；
+通道越界判定为候选（事件类型 walkway_violation 在知识库中归类为“通道越界（不安全）”，但图谱未返回 g.gap_type，仅标注 null，属通道越界候选状态）1
+walkway_violation
+g.gap_type
+null
+Open 知识库 1: 来源清单.md
+3 个来源
+复制
+刷新
+更多
+更多
+生成耗时 20.89s
+20.89s
+12% 本轮
+滚动到底部
+对话输入
+执行模式
+车间安全-总控推理
