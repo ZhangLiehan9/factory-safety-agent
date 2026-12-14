@@ -20,6 +20,17 @@
 ffmpeg `select=gte(t,T)` 取帧并记录真实 pts → MCP `get_session_observation_d4` /
 `resolve_referent_d4` 返回设备与帧时间。
 
+## 异常分支（缺音频 / 缺画面）
+
+除上面三个会话，另有两组退化会话，均返回 `review_required` 并**只提示缺什么**，不给结论：
+
+| 会话 | 缺项 | 系统提示 | 记录 |
+|---|---|---|---|
+| `D4-MISSING-AUDIO` | `audio` | 请重新录制中文问句，并确认麦克风已采集到语音 | `evidence-noaudio/results.json` |
+| `D4-MISSING-VIDEO` | `video` | 请补拍被指向设备或通道，画面中需同时看清对象和附近标线 | `evidence-novideo/results.json` |
+
+两组证据里同时保留了当时的图谱返回与 MCP 调用记录，可用于核对「缺证时业务记录有没有被误用」。
+
 ## 文件
 
 | 文件 | 作用 |
@@ -34,9 +45,14 @@ ffmpeg `select=gte(t,T)` 取帧并记录真实 pts → MCP `get_session_observat
 | `walkway.py` | 按事件日期判定 C 侧模拟通道规则所需证据 |
 | `paths.py` | 路径解析，见下 |
 | `acceptance_cases.json` | 三个会话的录制、期望设备与操作说明 |
-| `evidence/` | 安全反例 YOLO 证据、会话帧、音频候选 |
+| `evidence/` | 安全反例 YOLO 证据、会话帧、音频候选、`speech.wav`（`week2/freeze.py` 生成干扰样例要用） |
 | `evidence-acceptance/` | 三会话的转写、帧、MCP 返回、验收报告 |
 | `evidence-indego/` | IndEgo 检修音频链路验证结果 |
+| `evidence-noaudio/` | **缺音频分支**：`D4-MISSING-AUDIO` → `review_required` + `missing=['audio']`，提示「请重新录制中文问句」 |
+| `evidence-novideo/` | **缺画面分支**：`D4-MISSING-VIDEO` → `review_required` + `missing=['video']`，提示「请补拍被指向设备或通道」 |
+
+day4 自带的 `player/`（原片播放页 + 服务）与 [neo4j-c-validation/sample_player.html](../neo4j-c-validation/sample_player.html)
+是同一份，仓库只保留后者（含加载失败提示），未重复提交。
 
 ## 路径配置
 
@@ -71,4 +87,8 @@ python day4\acceptance.py --help       # 需要 funasr（见 retest.log 环境�
 - `evidence/session.mp4`（4.9 MB）、`indego-12s.mp4`（1.1 MB）
 
 `evidence-acceptance/` 里的三份 `.wav`（各约 480 KB）是验收实际使用的音频，
-已随仓库保留，可直接用 SenseVoice 复跑转写。
+`evidence/speech.wav`（112 KB）是 `week2/freeze.py` 的干扰样例来源，均已随仓库保留，
+可直接用 SenseVoice 复跑转写。
+
+> 服务器上另有 `evidence-acceptance/before-retest.92CViN/`（复测前的备份，约 1.5 MB）
+> 和 `.ultralytics/` 缓存，未入库；复测差异见 `evidence-acceptance/retest.log`。
