@@ -4,3 +4,16 @@ __pycache__/
 _tmp/
 m1_work/out/clips/
 m1_work/out/frames/
+
+# 服务器下载的原始落盘（已合并，含 627MB Neo4j 运行时与 credentials.env）
+New folder1/
+neo4j-ict/
+
+# 第4天现场录制与派生片段：体积大且属受控自采素材，需从服务器复制
+day4/recordings/
+day4/evidence/session.mp4
+day4/indego-12s.mp4
+
+# 运行痕迹
+*.pid
+day4/.ultralytics/

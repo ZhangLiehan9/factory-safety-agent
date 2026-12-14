@@ -1,0 +1,34 @@
+{
+  "note": "Day 4 on-site acceptance cases. The operator recorded three separate sessions with the same Chinese question; only the visual referent changes. Device ids follow the mock panel labels printed by the operator, which reuse the knowledge-graph device ids of Area A cameras.",
+  "window_seconds": 3.0,
+  "step_seconds": 0.25,
+  "cases": [
+    {
+      "recording": "video1.mp4",
+      "session_id": "D4-ACC-A01",
+      "event_id": "EVT-0_te21-001",
+      "expect_present": true,
+      "expect_device_id": "DEV-A01",
+      "operator_note": "0-3s 两台设备同框；3-5s 镜头转向 DEV-A01；6-15s 手指指向 DEV-A01，画面清晰展示编号与盖板状态。"
+    },
+    {
+      "recording": "video3.mp4",
+      "session_id": "D4-ACC-A02",
+      "event_id": "EVT-0_te23-001",
+      "expect_present": true,
+      "expect_device_id": "DEV-A02",
+      "operator_note": "0-3s DEV-A01（盖板关闭）与 DEV-A02（盖板打开）同框；3-5s 镜头转向 DEV-A02；6-15s 手指指向 DEV-A02，看清编号与盖板状态。"
+    },
+    {
+      "recording": "video2.mp4",
+      "session_id": "D4-ACC-MISSING",
+      "event_id": null,
+      "expect_present": false,
+      "expect_device_id": null,
+      "operator_note": "0-3s 两台设备同框；3-5s 镜头下移切换到车间地面；5-15s 只见地面，无设备无手指，仍说同一问句。",
+      "reference_event": "EVT-0_te29-001",
+      "reference_note": "图谱中同为“缺证（画面）”语义的样本 EVT-0_te29-001，仅作语义对照，不是同一事件。"
+    }
+  ],
+  "candidate_devices": ["DEV-A01", "DEV-A02"]
+}

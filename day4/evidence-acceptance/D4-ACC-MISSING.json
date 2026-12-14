@@ -1,0 +1,101 @@
+{
+  "session": {
+    "session_id": "D4-ACC-MISSING",
+    "event_id": null,
+    "simulated_pairing": false,
+    "recording": "recordings/video2.mp4",
+    "operator_note": "0-3s 两台设备同框；3-5s 镜头下移切换到车间地面；5-15s 只见地面，无设备无手指，仍说同一问句。",
+    "expect_present": false,
+    "expect_device_id": null,
+    "transcript": "这个面板的盖板是开着还是关着？",
+    "transcript_language": "zh",
+    "audio_window_seconds": [
+      0.0,
+      15.093
+    ],
+    "observation_window_seconds": [
+      12.093,
+      15.093
+    ],
+    "frame_requested_seconds": 14.893,
+    "frame_actual_seconds": 14.917,
+    "frame": "D4-ACC-MISSING-keyframe.jpg",
+    "label_scan": {
+      "step_seconds": 0.25,
+      "sampled_frames": 12,
+      "reads": [],
+      "read_count": 0
+    },
+    "visual_descriptor": {
+      "mean_value": 137.0,
+      "dark_ratio": 0.0016,
+      "saturated_ratio": 0.0
+    },
+    "status": "review_required",
+    "missing": [
+      "judgeable_video"
+    ],
+    "candidate_devices": [
+      "DEV-A01",
+      "DEV-A02"
+    ],
+    "follow_up": [
+      "请把你指的面板和设备编号一起拍进画面（当前 12.1-15.1s 画面内未检出可判读的面板编号，预期候选：DEV-A01、DEV-A02）。"
+    ]
+  },
+  "checks": {
+    "transcript_keeps_semantics": true,
+    "frame_inside_window": true,
+    "referent_matches_expectation": true
+  },
+  "mcp": {
+    "get_session_observation_d4": {
+      "status": "review_required",
+      "facts": {
+        "session_id": "D4-ACC-MISSING",
+        "event_id": null,
+        "simulated_pairing": false,
+        "recording": "recordings/video2.mp4",
+        "operator_note": "0-3s 两台设备同框；3-5s 镜头下移切换到车间地面；5-15s 只见地面，无设备无手指，仍说同一问句。",
+        "expect_present": false,
+        "expect_device_id": null,
+        "transcript": "这个面板的盖板是开着还是关着？",
+        "transcript_language": "zh",
+        "audio_window_seconds": [
+          0.0,
+          15.093
+        ],
+        "observation_window_seconds": [
+          12.093,
+          15.093
+        ],
+        "frame_requested_seconds": 14.893,
+        "frame_actual_seconds": 14.917,
+        "frame": "D4-ACC-MISSING-keyframe.jpg",
+        "label_scan": {
+          "step_seconds": 0.25,
+          "sampled_frames": 12,
+          "reads": [],
+          "read_count": 0
+        },
+        "visual_descriptor": {
+          "mean_value": 137.0,
+          "dark_ratio": 0.0016,
+          "saturated_ratio": 0.0
+        },
+        "status": "review_required",
+        "missing": [
+          "judgeable_video"
+        ],
+        "candidate_devices": [
+          "DEV-A01",
+          "DEV-A02"
+        ],
+        "follow_up": [
+          "请把你指的面板和设备编号一起拍进画面（当前 12.1-15.1s 画面内未检出可判读的面板编号，预期候选：DEV-A01、DEV-A02）。"
+        ]
+      },
+      "evidence": []
+    }
+  }
+}

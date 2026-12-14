@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事件原片</title>
+<style>
+  body { margin: 24px auto; padding: 0 16px; max-width: 1100px; background: #17191c; color: #fff; font: 16px system-ui; }
+  video { display: block; width: 100%; max-height: 75vh; background: #000; }
+  button { padding: 8px 14px; font: inherit; cursor: pointer; }
+</style>
+<video id="video" controls playsinline muted preload="metadata"></video>
+<p id="status" role="status"></p>
+<button id="replay" disabled>播放事件区间</button>
+<script>
+  const video = document.querySelector("#video");
+  const status = document.querySelector("#status");
+  const replay = document.querySelector("#replay");
+  const params = new URLSearchParams(location.search);
+  const sources = new Map([
+    ["0_te21", "/test/0_safe_walkway_violation/0_te21.mp4"],
+    ["0_te23", "/test/0_safe_walkway_violation/0_te23.mp4"],
+    ["0_te29", "/test/0_safe_walkway_violation/0_te29.mp4"],
+    ["4_te5", "/test/4_safe_walkway/4_te5.mp4"]
+  ]);
+  const start = Number(params.get("start") ?? 1);
+  const end = Number(params.get("end") ?? 8.5);
+  let ready = false;
+  let frame;
+
+  function enforceInterval() {
+    if (!ready) return;
+    if (video.currentTime >= end) {
+      video.pause();
+      if (video.currentTime !== end) video.currentTime = end;
+    } else if (video.currentTime < start) {
+      video.currentTime = start;
+    }
+  }
+
+  function monitor() {
+    enforceInterval();
+    if (!video.paused) frame = requestAnimationFrame(monitor);
+  }
+
+  async function playInterval() {
+    video.currentTime = start;
+    try {
+      await video.play();
+      status.textContent = `事件区间 ${start}–${end} 秒`;
+    } catch {
+      status.textContent = `事件区间 ${start}–${end} 秒，点击下方按钮播放。`;
+    }
+  }
+
+  video.addEventListener("loadedmetadata", () => {
+    ready = Number.isFinite(start) && Number.isFinite(end) &&
+      start >= 0 && start < end && end <= video.duration;
+    if (!ready) {
+      video.controls = false;
+      status.textContent = "事件区间超出视频范围。";
+      return;
+    }
+    replay.disabled = false;
+    playInterval();
+  }, { once: true });
+  video.addEventListener("play", () => {
+    if (ready && video.currentTime >= end) video.currentTime = start;
+    cancelAnimationFrame(frame);
+    monitor();
+  });
+  video.addEventListener("pause", () => cancelAnimationFrame(frame));
+  video.addEventListener("seeked", enforceInterval);
+  video.addEventListener("timeupdate", enforceInterval);
+  replay.addEventListener("click", playInterval);
+  video.addEventListener("error", () => {
+    ready = false;
+    replay.disabled = true;
+    video.controls = false;
+    status.textContent = "原片无法加载，请核对事件证据和媒体服务中的原片文件。";
+  });
+  const source = sources.get(params.get("video"));
+  if (source) {
+    video.src = source;
+  } else {
+    video.controls = false;
+    status.textContent = "链接未指定可识别的原片，请从事件证据重新打开。";
+  }
+</script>
+</html>

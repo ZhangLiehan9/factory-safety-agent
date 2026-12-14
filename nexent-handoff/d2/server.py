@@ -19,10 +19,10 @@ TOOLS = {
     "get_permit": (("work_order_id", "area_id", "occurred_at"), "Find the matching permit for the work order, area and event time."),
 }
 def found(facts, evidence):
-    return {"status": "ok", "facts": facts, "evidence": [evidence]}
+    return {"status": "ok", "facts": facts, "evidence": [evidence], "is_simulated": True}
 
 def missing():
-    return {"status": "not_found", "facts": {}, "evidence": []}
+    return {"status": "not_found", "facts": {}, "evidence": [], "is_simulated": True}
 
 def execute(name, args):
     if name == "get_event_evidence":
@@ -73,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8") if payload is not None else b""
         self.send_response(status)
         if data:
-            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         if data:

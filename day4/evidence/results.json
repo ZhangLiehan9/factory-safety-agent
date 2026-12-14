@@ -1,0 +1,631 @@
+{
+  "rule_boundary_checks": [
+    {
+      "occurred_on": "2025-12-31",
+      "seconds": null,
+      "rule": {
+        "version": "v1.0",
+        "clause": "第 1 条",
+        "effective_on": "2025-01-01"
+      },
+      "decision": "alert",
+      "missing": []
+    },
+    {
+      "occurred_on": "2026-01-01",
+      "seconds": 5,
+      "rule": {
+        "version": "v2.0",
+        "clause": "第 1 条",
+        "effective_on": "2026-01-01"
+      },
+      "decision": "no_alert",
+      "missing": []
+    },
+    {
+      "occurred_on": "2026-01-01",
+      "seconds": 5.01,
+      "rule": {
+        "version": "v2.0",
+        "clause": "第 1 条",
+        "effective_on": "2026-01-01"
+      },
+      "decision": "alert",
+      "missing": []
+    },
+    {
+      "occurred_on": "2024-12-31",
+      "seconds": null,
+      "rule": null,
+      "decision": "review_required",
+      "missing": [
+        "applicable_rule"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence_d3",
+          "arguments": {
+            "event_id": "EVT-0_te21-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"event_id\": \"EVT-0_te21-001\", \"event_type\": \"walkway_violation\", \"observations\": [\"人员沿绿色安全通道区域行走\"], \"graph\": {\"status\": \"ok\", \"records\": [{\"e.event_id\": \"EVT-0_te21-001\", \"e.video_file\": \"0_te21.mp4\", \"e.time_range\": \"1.0-8.5\", \"d.camera_id\": \"CAM-A01\", \"d.area_id\": \"AREA-A\", \"w.work_order_id\": \"WO-20260310-01\", \"g.gap_type\": null, \"历史事件\": \"EVT-H01\", \"整改措施\": \"加设通道地面标识并安排班前会宣贯\", \"SOP版本\": \"v2.0\", \"条款\": \"人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。\"}]}}, \"evidence\": [{\"asset_id\": \"VID-SAFE-0_te21\", \"source_uri\": \"saferaw://test/0_safe_walkway_violation/0_te21.mp4\", \"start_ms\": 1000, \"end_ms\": 8500, \"time_base\": \"original_video\", \"playback_url\": \"http://127.0.0.1:28084/play?start=1.0&end=8.5\"}]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence_d3",
+          "arguments": {
+            "event_id": "EVT-4_te5-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"event_id\": \"EVT-4_te5-001\", \"event_type\": \"walkway_normal\", \"observations\": [\"同机位人员沿车间通道地面正常通行\"], \"graph\": {\"status\": \"ok\", \"records\": [{\"e.event_id\": \"EVT-4_te5-001\", \"e.video_file\": \"4_te5.mp4\", \"e.time_range\": \"3.8-9.8\", \"d.camera_id\": \"CAM-A01\", \"d.area_id\": \"AREA-A\", \"w.work_order_id\": \"WO-20260310-03\", \"g.gap_type\": null, \"历史事件\": \"EVT-H03\", \"整改措施\": \"复核通道标线可视性并调整巡检路线\", \"SOP版本\": \"v2.0\", \"条款\": \"人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。\"}]}}, \"evidence\": [{\"asset_id\": \"VID-SAFE-4_te5\", \"source_uri\": \"saferaw://test/4_safe_walkway/4_te5.mp4\", \"start_ms\": 3800, \"end_ms\": 9800, \"time_base\": \"original_video\", \"playback_url\": \"http://127.0.0.1:28084/test/4_safe_walkway/4_te5.mp4#t=3.8,9.8\"}]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence_d3",
+          "arguments": {
+            "event_id": "EVT-0_te23-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"event_id\": \"EVT-0_te23-001\", \"event_type\": \"walkway_violation\", \"observations\": [\"绿背心人员沿黄色标线一侧的设备通道行走，右侧绿色通道为空\"], \"graph\": {\"status\": \"ok\", \"records\": [{\"e.event_id\": \"EVT-0_te23-001\", \"e.video_file\": \"0_te23.mp4\", \"e.time_range\": \"0.5-7.0\", \"d.camera_id\": \"CAM-A02\", \"d.area_id\": \"AREA-A\", \"w.work_order_id\": null, \"g.gap_type\": \"business\", \"历史事件\": \"EVT-H02\", \"整改措施\": \"补录越界作业授权并复核当班巡检路线\", \"SOP版本\": \"v2.0\", \"条款\": \"人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。\"}]}}, \"evidence\": [{\"asset_id\": \"VID-SAFE-0_te23\", \"source_uri\": \"saferaw://test/0_safe_walkway_violation/0_te23.mp4\", \"start_ms\": 500, \"end_ms\": 7000, \"time_base\": \"original_video\", \"playback_url\": \"http://127.0.0.1:28084/test/0_safe_walkway_violation/0_te23.mp4#t=0.5,7.0\"}]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence_d3",
+          "arguments": {
+            "event_id": "EVT-0_te29-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"event_id\": \"EVT-0_te29-001\", \"event_type\": \"walkway_violation\", \"observations\": [\"目标过远过小，无法判读是否进入通道区域\"], \"graph\": {\"status\": \"ok\", \"records\": [{\"e.event_id\": \"EVT-0_te29-001\", \"e.video_file\": \"0_te29.mp4\", \"e.time_range\": \"0.0-6.5\", \"d.camera_id\": \"CAM-A03\", \"d.area_id\": \"AREA-A\", \"w.work_order_id\": null, \"g.gap_type\": \"visual\", \"历史事件\": null, \"整改措施\": null, \"SOP版本\": \"v2.0\", \"条款\": \"人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。\"}]}}, \"evidence\": [{\"asset_id\": \"VID-SAFE-0_te29\", \"source_uri\": \"saferaw://test/0_safe_walkway_violation/0_te29.mp4\", \"start_ms\": 0, \"end_ms\": 6500, \"time_base\": \"original_video\", \"playback_url\": \"http://127.0.0.1:28084/test/0_safe_walkway_violation/0_te29.mp4#t=0.0,6.5\"}]}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence_d3",
+          "arguments": {
+            "event_id": "EVT-NOT-FOUND-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"not_found\", \"facts\": {}, \"evidence\": []}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence",
+          "arguments": {
+            "event_id": "D2-OLD-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"event_id\": \"D2-OLD-001\", \"event_type\": \"walkway_violation\", \"area_id\": \"AREA-D2-DEMO\", \"device_id\": \"DEV-D2-DEMO\", \"occurred_at\": \"2026-11-20T10:00:00+08:00\", \"observation\": \"\\u7eff\\u80cc\\u5fc3\\u4eba\\u5458\\u6cbf\\u9ec4\\u8272\\u6807\\u7ebf\\u4e00\\u4fa7\\u7684\\u8bbe\\u5907\\u901a\\u9053\\u884c\\u8d70\\uff0c\\u53f3\\u4fa7\\u7eff\\u8272\\u901a\\u9053\\u4e3a\\u7a7a\\u3002\", \"classification\": \"candidate\"}, \"evidence\": [{\"asset_id\": \"VID-SAFE-0_te23\", \"start_ms\": 500, \"end_ms\": 7000, \"source\": \"B/M1 samples.csv\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "lookup_applicable_rule",
+          "arguments": {
+            "event_type": "walkway_violation",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-20T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"rule_version\": \"v1\", \"clause_id\": \"SOP-D2-V1-01\", \"required_evidence\": [\"work_order\"]}, \"evidence\": [{\"asset_id\": \"SIM-SOP-D2\", \"clause_id\": \"SOP-D2-V1-01\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_work_order",
+          "arguments": {
+            "device_id": "DEV-D2-DEMO",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-20T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"work_order_id\": \"WO-D2-OLD\", \"state\": \"valid\", \"area_id\": \"AREA-D2-DEMO\", \"device_id\": \"DEV-D2-DEMO\"}, \"evidence\": [{\"asset_id\": \"SIM-WORK-ORDERS\", \"record_id\": \"WO-D2-OLD\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence",
+          "arguments": {
+            "event_id": "D2-NEW-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"event_id\": \"D2-NEW-001\", \"event_type\": \"walkway_violation\", \"area_id\": \"AREA-D2-DEMO\", \"device_id\": \"DEV-D2-DEMO\", \"occurred_at\": \"2026-11-24T10:00:00+08:00\", \"observation\": \"\\u7eff\\u80cc\\u5fc3\\u4eba\\u5458\\u6cbf\\u9ec4\\u8272\\u6807\\u7ebf\\u4e00\\u4fa7\\u7684\\u8bbe\\u5907\\u901a\\u9053\\u884c\\u8d70\\uff0c\\u53f3\\u4fa7\\u7eff\\u8272\\u901a\\u9053\\u4e3a\\u7a7a\\u3002\", \"classification\": \"candidate\"}, \"evidence\": [{\"asset_id\": \"VID-SAFE-0_te23\", \"start_ms\": 500, \"end_ms\": 7000, \"source\": \"B/M1 samples.csv\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "lookup_applicable_rule",
+          "arguments": {
+            "event_type": "walkway_violation",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-24T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"rule_version\": \"v2\", \"clause_id\": \"SOP-D2-V2-01\", \"required_evidence\": [\"work_order\", \"permit\"]}, \"evidence\": [{\"asset_id\": \"SIM-SOP-D2\", \"clause_id\": \"SOP-D2-V2-01\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_work_order",
+          "arguments": {
+            "device_id": "DEV-D2-DEMO",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-24T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"work_order_id\": \"WO-D2-NEW\", \"state\": \"valid\", \"area_id\": \"AREA-D2-DEMO\", \"device_id\": \"DEV-D2-DEMO\"}, \"evidence\": [{\"asset_id\": \"SIM-WORK-ORDERS\", \"record_id\": \"WO-D2-NEW\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_permit",
+          "arguments": {
+            "work_order_id": "WO-D2-NEW",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-24T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"permit_id\": \"PERMIT-D2-NEW\", \"state\": \"valid\", \"area_id\": \"AREA-D2-DEMO\"}, \"evidence\": [{\"asset_id\": \"SIM-PERMITS\", \"record_id\": \"PERMIT-D2-NEW\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_event_evidence",
+          "arguments": {
+            "event_id": "D2-MISSING-001"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"event_id\": \"D2-MISSING-001\", \"event_type\": \"walkway_violation\", \"area_id\": \"AREA-D2-DEMO\", \"device_id\": \"DEV-D2-DEMO\", \"occurred_at\": \"2026-11-25T10:00:00+08:00\", \"observation\": \"\\u7eff\\u80cc\\u5fc3\\u4eba\\u5458\\u6cbf\\u9ec4\\u8272\\u6807\\u7ebf\\u4e00\\u4fa7\\u7684\\u8bbe\\u5907\\u901a\\u9053\\u884c\\u8d70\\uff0c\\u53f3\\u4fa7\\u7eff\\u8272\\u901a\\u9053\\u4e3a\\u7a7a\\u3002\", \"classification\": \"candidate\"}, \"evidence\": [{\"asset_id\": \"VID-SAFE-0_te23\", \"start_ms\": 500, \"end_ms\": 7000, \"source\": \"B/M1 samples.csv\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "lookup_applicable_rule",
+          "arguments": {
+            "event_type": "walkway_violation",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-25T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"rule_version\": \"v2\", \"clause_id\": \"SOP-D2-V2-01\", \"required_evidence\": [\"work_order\", \"permit\"]}, \"evidence\": [{\"asset_id\": \"SIM-SOP-D2\", \"clause_id\": \"SOP-D2-V2-01\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_work_order",
+          "arguments": {
+            "device_id": "DEV-D2-DEMO",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-25T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"ok\", \"facts\": {\"work_order_id\": \"WO-D2-MISSING\", \"state\": \"valid\", \"area_id\": \"AREA-D2-DEMO\", \"device_id\": \"DEV-D2-DEMO\"}, \"evidence\": [{\"asset_id\": \"SIM-WORK-ORDERS\", \"record_id\": \"WO-D2-MISSING\"}], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "tools/call",
+        "params": {
+          "name": "get_permit",
+          "arguments": {
+            "work_order_id": "WO-D2-MISSING",
+            "area_id": "AREA-D2-DEMO",
+            "occurred_at": "2026-11-25T10:00:00+08:00"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"status\": \"not_found\", \"facts\": {}, \"evidence\": [], \"is_simulated\": true}"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "EVT-0_te21-001": {
+    "graph": {
+      "e.event_id": "EVT-0_te21-001",
+      "e.video_file": "0_te21.mp4",
+      "e.time_range": "1.0-8.5",
+      "d.camera_id": "CAM-A01",
+      "d.area_id": "AREA-A",
+      "w.work_order_id": "WO-20260310-01",
+      "g.gap_type": null,
+      "历史事件": "EVT-H01",
+      "整改措施": "加设通道地面标识并安排班前会宣贯",
+      "SOP版本": "v2.0",
+      "条款": "人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。"
+    },
+    "video": {
+      "asset_id": "VID-SAFE-0_te21",
+      "source_uri": "saferaw://test/0_safe_walkway_violation/0_te21.mp4",
+      "start_ms": 1000,
+      "end_ms": 8500,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/play?start=1.0&end=8.5"
+    },
+    "occurred_on": "2026-03-10",
+    "rule": {
+      "version": "v2.0",
+      "clause": "第 1 条",
+      "effective_on": "2026-01-01"
+    },
+    "decision": "review_required",
+    "missing": [
+      "confirmed_crossing"
+    ],
+    "uses_dataset_label": false
+  },
+  "EVT-4_te5-001": {
+    "graph": {
+      "e.event_id": "EVT-4_te5-001",
+      "e.video_file": "4_te5.mp4",
+      "e.time_range": "3.8-9.8",
+      "d.camera_id": "CAM-A01",
+      "d.area_id": "AREA-A",
+      "w.work_order_id": "WO-20260310-03",
+      "g.gap_type": null,
+      "历史事件": "EVT-H03",
+      "整改措施": "复核通道标线可视性并调整巡检路线",
+      "SOP版本": "v2.0",
+      "条款": "人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。"
+    },
+    "video": {
+      "asset_id": "VID-SAFE-4_te5",
+      "source_uri": "saferaw://test/4_safe_walkway/4_te5.mp4",
+      "start_ms": 3800,
+      "end_ms": 9800,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/test/4_safe_walkway/4_te5.mp4#t=3.8,9.8"
+    },
+    "occurred_on": "2026-03-10",
+    "rule": {
+      "version": "v2.0",
+      "clause": "第 1 条",
+      "effective_on": "2026-01-01"
+    },
+    "decision": "no_alert",
+    "missing": [],
+    "uses_dataset_label": true
+  },
+  "EVT-0_te23-001": {
+    "graph": {
+      "e.event_id": "EVT-0_te23-001",
+      "e.video_file": "0_te23.mp4",
+      "e.time_range": "0.5-7.0",
+      "d.camera_id": "CAM-A02",
+      "d.area_id": "AREA-A",
+      "w.work_order_id": null,
+      "g.gap_type": "business",
+      "历史事件": "EVT-H02",
+      "整改措施": "补录越界作业授权并复核当班巡检路线",
+      "SOP版本": "v2.0",
+      "条款": "人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。"
+    },
+    "video": {
+      "asset_id": "VID-SAFE-0_te23",
+      "source_uri": "saferaw://test/0_safe_walkway_violation/0_te23.mp4",
+      "start_ms": 500,
+      "end_ms": 7000,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/test/0_safe_walkway_violation/0_te23.mp4#t=0.5,7.0"
+    },
+    "occurred_on": "2026-03-10",
+    "rule": {
+      "version": "v2.0",
+      "clause": "第 1 条",
+      "effective_on": "2026-01-01"
+    },
+    "decision": "review_required",
+    "missing": [
+      "authorization_work_order",
+      "confirmed_crossing"
+    ],
+    "uses_dataset_label": false
+  },
+  "EVT-0_te29-001": {
+    "graph": {
+      "e.event_id": "EVT-0_te29-001",
+      "e.video_file": "0_te29.mp4",
+      "e.time_range": "0.0-6.5",
+      "d.camera_id": "CAM-A03",
+      "d.area_id": "AREA-A",
+      "w.work_order_id": null,
+      "g.gap_type": "visual",
+      "历史事件": null,
+      "整改措施": null,
+      "SOP版本": "v2.0",
+      "条款": "人员越过划定的安全通道边界且持续超过 5 秒才触发告警；短暂越界不触发。"
+    },
+    "video": {
+      "asset_id": "VID-SAFE-0_te29",
+      "source_uri": "saferaw://test/0_safe_walkway_violation/0_te29.mp4",
+      "start_ms": 0,
+      "end_ms": 6500,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/test/0_safe_walkway_violation/0_te29.mp4#t=0.0,6.5"
+    },
+    "occurred_on": "2026-03-10",
+    "rule": {
+      "version": "v2.0",
+      "clause": "第 1 条",
+      "effective_on": "2026-01-01"
+    },
+    "decision": "review_required",
+    "missing": [
+      "judgeable_video"
+    ],
+    "uses_dataset_label": false
+  },
+  "D2-OLD-001": {
+    "permit_status": "not_required",
+    "missing": []
+  },
+  "D2-NEW-001": {
+    "permit_status": "ok",
+    "missing": []
+  },
+  "D2-MISSING-001": {
+    "permit_status": "not_found",
+    "missing": [
+      "permit"
+    ]
+  },
+  "session": {
+    "session_id": "D4-REPLAY-001",
+    "event_id": "EVT-4_te5-001",
+    "simulated_pairing": true,
+    "transcript": "希望你以后能够做的比我还好哟。😊",
+    "audio_window_seconds": [
+      0,
+      3.52
+    ],
+    "frame_requested_seconds": 1.76,
+    "frame_actual_seconds": 1.76,
+    "frame": "session-frame.jpg"
+  },
+  "original_video_audio": {
+    "missing": [
+      "audio"
+    ]
+  }
+}
