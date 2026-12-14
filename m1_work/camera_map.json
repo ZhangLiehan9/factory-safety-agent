@@ -1,7 +1,9 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "source": "机位编码映射_待确认.csv（C 侧）",
-  "status": "pending_team_confirmation",
+  "status": "confirmed",
+  "confirmed_by": "wan-jingyu",
+  "confirmed_at": "2026-12-14T11:03:58+08:00",
   "note": "视角成员取自 C 侧映射表；本地背景聚类仅作交叉校验，不一致的边界样例见 views.py --check",
   "views": {
     "V1": {
@@ -44,6 +46,12 @@
   "unlisted": {
     "4_te4": "C 侧未列出；本地聚类为独立视角，未确认对应机位",
     "4_te19": "C 侧未列出；本地聚类为独立视角，未确认对应机位"
+  },
+  "boundary_cases": {
+    "0_te30": {"view": "V3", "confirmed_by": "wan-jingyu", "confirmed_at": "2026-12-14T11:03:58+08:00",
+               "evidence": "本地聚类记 V1，但到 V3 核心平均距离 4.95 < 到 V1 核心 5.93，采信 V3"},
+    "0_te31": {"view": "V3", "confirmed_by": "wan-jingyu", "confirmed_at": "2026-12-14T11:03:58+08:00",
+               "evidence": "本地聚类记 V1，但到 V3 核心平均距离 4.94 < 到 V1 核心 5.94，采信 V3"}
   },
   "label_dirs": {
     "2_opened_panel cover": {

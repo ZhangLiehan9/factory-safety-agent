@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-14T10:55:00",
+  "generated_at": "2026-12-14T11:16:08",
   "time_base": "original_video",
   "total": 6,
   "events": [
@@ -21,7 +21,7 @@
       "device_id": "DEV-A01",
       "view_group": "V4",
       "camera_source": "camera_map.json:view",
-      "camera_status": "pending_team_confirmation",
+      "camera_status": "confirmed",
       "event_type": "walkway_violation",
       "observations": [
         "人员沿绿色安全通道区域行走"
@@ -57,10 +57,10 @@
       "range_source": "manual_review",
       "insufficient_reason": "detector_not_connected",
       "annotation_review": {
-        "status": "pending",
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "note": null
+        "status": "confirmed",
+        "reviewed_by": "wan-jingyu",
+        "reviewed_at": "2026-12-14T11:04:41",
+        "note": "已核对联系表，区间与角色确认"
       }
     },
     {
@@ -80,7 +80,7 @@
       "device_id": "DEV-A02",
       "view_group": "V2",
       "camera_source": "camera_map.json:view",
-      "camera_status": "pending_team_confirmation",
+      "camera_status": "confirmed",
       "event_type": "walkway_violation",
       "observations": [
         "绿背心人员沿黄色标线一侧的设备通道行走，右侧绿色通道为空"
@@ -116,10 +116,10 @@
       "range_source": "manual_review",
       "insufficient_reason": "detector_not_connected",
       "annotation_review": {
-        "status": "pending",
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "note": null
+        "status": "confirmed",
+        "reviewed_by": "wan-jingyu",
+        "reviewed_at": "2026-12-14T11:04:41",
+        "note": "已核对联系表，区间与角色确认"
       }
     },
     {
@@ -139,7 +139,7 @@
       "device_id": "DEV-A01",
       "view_group": "V4",
       "camera_source": "camera_map.json:view",
-      "camera_status": "pending_team_confirmation",
+      "camera_status": "confirmed",
       "event_type": "walkway_normal",
       "observations": [
         "同机位人员沿车间通道地面正常通行"
@@ -175,10 +175,10 @@
       "range_source": "manual_review",
       "insufficient_reason": "detector_not_connected",
       "annotation_review": {
-        "status": "pending",
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "note": null
+        "status": "confirmed",
+        "reviewed_by": "wan-jingyu",
+        "reviewed_at": "2026-12-14T11:04:42",
+        "note": "已核对联系表，区间与角色确认"
       }
     },
     {
@@ -198,7 +198,7 @@
       "device_id": "DEV-A01",
       "view_group": "V4",
       "camera_source": "camera_map.json:view",
-      "camera_status": "pending_team_confirmation",
+      "camera_status": "confirmed",
       "event_type": "walkway_normal",
       "observations": [
         "同机位人员正常通行，未进入通道标线"
@@ -234,10 +234,10 @@
       "range_source": "manual_review",
       "insufficient_reason": "detector_not_connected",
       "annotation_review": {
-        "status": "pending",
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "note": null
+        "status": "confirmed",
+        "reviewed_by": "wan-jingyu",
+        "reviewed_at": "2026-12-14T11:04:42",
+        "note": "已核对联系表，区间与角色确认"
       }
     },
     {
@@ -257,7 +257,7 @@
       "device_id": "DEV-A03",
       "view_group": "V3",
       "camera_source": "camera_map.json:view",
-      "camera_status": "pending_team_confirmation",
+      "camera_status": "confirmed",
       "event_type": "walkway_violation",
       "observations": [
         "目标过远过小，无法判读是否进入通道区域"
@@ -293,10 +293,10 @@
       "range_source": "manual_review",
       "insufficient_reason": "target_not_judgeable",
       "annotation_review": {
-        "status": "pending",
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "note": null
+        "status": "confirmed",
+        "reviewed_by": "wan-jingyu",
+        "reviewed_at": "2026-12-14T11:04:42",
+        "note": "已核对联系表，区间与角色确认"
       }
     },
     {
@@ -316,7 +316,7 @@
       "device_id": "DEV-A03",
       "view_group": "V3",
       "camera_source": "camera_map.json:view",
-      "camera_status": "pending_team_confirmation",
+      "camera_status": "confirmed",
       "event_type": "walkway_violation",
       "observations": [
         "区间内未见可判读的人员目标"
@@ -352,10 +352,10 @@
       "range_source": "manual_review",
       "insufficient_reason": "target_not_judgeable",
       "annotation_review": {
-        "status": "pending",
-        "reviewed_by": null,
-        "reviewed_at": null,
-        "note": null
+        "status": "confirmed",
+        "reviewed_by": "wan-jingyu",
+        "reviewed_at": "2026-12-14T11:04:43",
+        "note": "已核对联系表，区间与角色确认"
       }
     }
   ],

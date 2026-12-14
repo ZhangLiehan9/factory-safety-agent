@@ -16,8 +16,11 @@
 | EVT-0_te16-001 | 0_te16 | test | 缺证 | 0.00–8.90 | walkway_violation | V3 | CAM-A03 / AREA-A | insufficient |
 
 机位编码来自 [camera_map.json](./camera_map.json)（C 侧 `机位编码映射_待确认.csv`），
-状态 `pending_team_confirmation`；视角归属经本地背景聚类交叉校验，差异见
-[README](./README.md)「机位与区域编码」。
+已于 2026-12-14 确认（`camera_status=confirmed`）；视角归属经本地背景聚类交叉校验，
+差异见 [README](./README.md)「机位与区域编码」。
+
+区间与角色已于 2026-12-14 由 wan-jingyu 复核确认
+（`samples.csv` 的 `review_status=confirmed`）。
 
 区间来源写入 `events.json` 的 `range_source=manual_review`，对应
 [samples.csv](./samples.csv)；关键帧时间取 `起点 / 中点 / 终点`。
@@ -99,17 +102,22 @@
 
 | 缺口 | 影响 | 应对 |
 |---|---|---|
-| `camera_id` 状态为待确认 | 事件卡字段未经团队签字 | C 侧已给 `CAM-A01/A02/A03`，团队确认后把 `camera_status` 改为 `confirmed` |
+| `camera_id` 已确认 | 团队已签字 | 编码 `CAM-A01/A02/A03` 已生效，改动需重新确认 |
 | 全部无音轨 | 语音交互无素材 | 中文现场对话必须受控自采 |
 | 无区域多边形标注 | 无法自动判定越界 | D3 起人工划定通道区域（`zones/`） |
 | 缺证样例为「目标不可判读」 | 未覆盖遮挡/光照异常 | D8 从长片截取遮挡区间或用受控录制补充 |
 | 单段最长约 15 s | 无法验证长时连续检索 | 历史检索另用拼接回放序列，并标注为模拟 |
 | 6 条样例均未签字 | 不能作为冻结评测集 | 复核人看 `out/review/*.jpg` 后 `review.py --confirm` |
 
-## 五、待团队确认
+## 五、已确认事项
 
-1. 机位编码 `CAM-A01/A02/A03` + `AREA-A` 签字（当前 `pending_team_confirmation`）。
-2. 评测口径：召回率以「视频段」还是「事件」为单位计数。
-3. 缺证样例的验收标准：`evidence_status=insufficient` 时允许输出的信息边界。
-4. 6 条样例的区间与角色（见 `samples.csv` 的 `review_status` 列），需复核人签字。
-5. 边界样例 `0_te30`、`0_te31` 的视角归属（camera_map 记 V3，本地聚类记 V1）。
+1. ✅ 机位编码 `CAM-A01/A02/A03` + `AREA-A`（2026-12-14，wan-jingyu）。
+2. ✅ 6 条样例的区间与角色（2026-12-14，wan-jingyu，见 `samples.csv`）。
+3. ✅ 边界样例 `0_te30`、`0_te31` 按 V3 处理（距离证据见 `camera_map.json` 的
+   `boundary_cases`）。
+4. ✅ `4_te4`、`4_te19` 保持无机位（C 侧未登记）。
+
+## 六、仍待团队确认
+
+1. 评测口径：召回率以「视频段」还是「事件」为单位计数。
+2. 缺证样例的验收标准：`evidence_status=insufficient` 时允许输出的信息边界。

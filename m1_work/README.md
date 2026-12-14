@@ -134,7 +134,7 @@ m1_work/
   "device_id": "DEV-A01",
   "view_group": "V4",
   "camera_source": "camera_map.json:view",
-  "camera_status": "pending_team_confirmation",
+  "camera_status": "confirmed",
   "event_type": "walkway_violation",
   "observations": ["目标过远过小，无法判读是否进入通道区域"],
   "facts": [],
@@ -172,7 +172,7 @@ m1_work/
 | `facts` / `inferences` | 画面可见事实与模型推断分字段，M1 均为空 |
 | `evidence_status` | M1 统一为 `insufficient`，因为尚未做过检测与核验；原因写入 `insufficient_reason` |
 | `label_source` | `dataset_label`：事件类型来自目录标签，不是模型判断 |
-| `camera_id` / `area_id` / `device_id` | 来自 `camera_map.json`（C 侧 `机位编码映射_待确认.csv`），状态 `pending_team_confirmation` |
+| `camera_id` / `area_id` / `device_id` | 来自 `camera_map.json`（C 侧 `机位编码映射_待确认.csv`），已于 2026-12-14 确认，状态 `confirmed` |
 | `view_group` | 机位视角组；通道类按视角、面板类按 `label_dir` 映射 |
 | `camera_source` | `camera_map.json:view` / `camera_map.json:label_dir` / `cluster_only` / `unassigned` |
 | `annotation_review` | 复核签字记录；`status=confirmed` 才可确认区间有效 |
@@ -201,7 +201,7 @@ offset_from_original, duration, clip_duration_actual, duration_error, codec, bac
 项目内部约定：
 
 - **权威来源**：[camera_map.json](./camera_map.json)，成员与编码取自 C 侧
-  `机位编码映射_待确认.csv`，状态 `pending_team_confirmation`；
+  `机位编码映射_待确认.csv`，状态 `confirmed`（2026-12-14 由 wan-jingyu 确认）；
 - **交叉校验**：`views.py` 用背景聚类（逐片段中值帧 + 平均绝对差 < 8.0）独立算一遍，
   `python m1_work/views.py --check` 输出两者差异，**不一致时以 camera_map 为准**。
 
@@ -213,11 +213,11 @@ offset_from_original, duration, clip_duration_actual, duration_error, codec, bac
 | 0_te23 | V2 | `CAM-A02` | `AREA-A` | `DEV-A02` |
 | 0_te29 / 0_te16 | V3 | `CAM-A03` | `AREA-A` | `DEV-A03` |
 
-交叉校验的已知差异（4 段，均不影响主案例）：
+交叉校验的已知差异（4 段，均不影响主案例，已于 2026-12-14 确认处理方式）：
 
 | 样例 | camera_map | 本地聚类 | 结论 |
 |---|---|---|---|
-| 0_te30、0_te31 | V3 | V1 | 平均距离 V3 核心 4.95 < V1 核心 5.93，采信 V3 |
+| 0_te30、0_te31 | V3 | V1 | 平均距离 V3 核心 4.95 < V1 核心 5.93，确认按 V3（`boundary_cases`） |
 | 4_te4、4_te19 | 未登记 | 独立视角 | 无确认机位，保持 `CAM-UNKNOWN` |
 
 > 这批片段都是同一条车间走廊、机位高度相近，背景差异是连续的，自动聚类无法可靠区分
@@ -233,25 +233,26 @@ offset_from_original, duration, clip_duration_actual, duration_error, codec, bac
 | 时间定位 | 区间合法且不超出原片时长 | 6/6 |
 | 关键帧 | 全部生成 | 18/18 |
 | 可回放原片段 | 每个事件都能导出片段 | 6/6，时长误差 ≤ 0.022 s（< 1 帧） |
-| 机位区域编码 | 事件带 `camera_id`/`area_id` | 6/6 已分配（`CAM-A01/A02/A03`） |
-| 人工复核签字 | 6 条样例均需复核人确认 | **待确认 6 条**（`--require-review` 会判不通过） |
+| 机位区域编码 | 事件带 `camera_id`/`area_id` | 6/6 已分配并确认（`CAM-A01/A02/A03`） |
+| 人工复核签字 | 6 条样例均需复核人确认 | 6/6 已确认（2026-12-14） |
 
 验收报告由 `python m1_work/run_m1.py` 直接输出，退出码 0 表示技术链路通过；
 加 `--require-review` 则要求人工复核也已签字，这是 M1 冻结的正式口径。
 
 ## 已知限制
 
-- **区间由 AI 提出、尚未经人签字**：`samples.csv` 里的 6 条区间是按逐帧看片给出的建议值，
-  `review_status` 全部为 `pending`。必须由复核人看 `out/review/*.jpg` 后 `--confirm`，
-  才能作为评测基准；未签字前 `detector=manual_annotation` 只代表「有人工来源」，不代表
-  「已验证」。
+- **区间由人工复核并已签字**：`samples.csv` 的 6 条区间经复核人核对联系表后确认
+  （`review_status=confirmed`，2026-12-14）。改动区间后该字段会回到 `pending`，
+  必须重新签字才能通过 `--require-review`。
 - **未接入检测模型**：区间来自人工标注，`event_type` 仍来自目录标签
   （`label_source=dataset_label`）。这是 M1 的占位，D3 后替换。
 - **未安装 ffprobe**：`has_audio` 由 cv2 探测，恒为 false。本数据集确认全部无音轨，
   但对新数据不可靠；装有 ffprobe 的机器会自动恢复准确判断。
-- **`camera_id` / `area_id` 为 `pending_team_confirmation`**：编码取自 C 侧映射表，
-  尚未经团队签字；`views.py --check` 会列出 4 段边界样例的归属差异。
-- **4_te4 / 4_te19 无机位**：C 侧未登记，本地聚类为独立视角，事件卡保持 `CAM-UNKNOWN`。
+- **机位编码已于 2026-12-14 确认**（`camera_status=confirmed`）：`views.py --check`
+  仍会列出 4 段边界样例的归属差异，其中 0_te30/0_te31 按 V3 处理、4_te4/4_te19
+  保持无机位。
+- **4_te4 / 4_te19 无机位**：C 侧未登记，本地聚类为独立视角，事件卡保持 `CAM-UNKNOWN`，
+  已在 `camera_map.json` 的 `unlisted` 里写明原因。
 - **末帧边界**：容器标称时长略大于可解码时长，超出范围的关键帧会用末帧代替并标记
   `clamped`，`time` 保持原片时间不变、`actual_time` 记录实际取到的时刻。
 - **派生片段为 mp4v 重编码**：无 ffmpeg 时的降级路径，画面质量低于原片，仅用于回放定位。
