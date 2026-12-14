@@ -51,6 +51,17 @@ python eval\metrics.py               # 计算指标，写 eval/metrics.json 与 
 **召回率与误报率未测**——区间来自人工标注，用目录标签算召回等于循环论证，
 接入检测模型后按同一份清单重算。详见 [eval/README.md](./eval/README.md)。
 
+第 6–10 天缺口的验证脚本也都在 `eval/`：
+
+```powershell
+python eval\boundary_cases.py --degraded-only   # 遮挡/光照/噪声样例
+python eval\rule_version_cases.py               # 新旧规则版本对照
+python eval\failure_branches.py                 # 工具失败分支（7 类）
+python eval\noise_robustness.py                 # 信噪比 + 缺音频分支
+python eval\protocol_acceptance.py              # MCP 协议级验收
+python day6\record_browser_evidence.py          # 真实浏览器双轮会话记录
+```
+
 ### 2 D2 巡检取证服务（仅标准库）
 
 ```powershell

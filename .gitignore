@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 _tmp/
 m1_work/out/clips/
+m1_work/out/degraded/
 m1_work/out/frames/
 
 # 服务器下载的原始落盘（已合并，含 627MB Neo4j 运行时与 credentials.env）

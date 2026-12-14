@@ -1,4 +1,4 @@
-import base64, json, re, time, sys, uuid
+import base64, json, os, re, time, sys, uuid
 from pathlib import Path
 import cv2
 import numpy as np
@@ -7,12 +7,16 @@ from fastapi.responses import FileResponse, Response
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 
 ROOT = Path(__file__).resolve().parent
-BASE = ROOT.parents[1]
 sys.path.insert(0, str(ROOT.parent / "day4"))
 from walkway import applicable_rule
 
+# 原片位置：默认取仓库 datasets 下的 test 目录，可用 D6_SAFE_TEST 覆盖。
+DEFAULT_TEST = (ROOT.parent / "datasets"
+                / "Video Dataset for Safe and Unsafe Behaviours"
+                / "Safe and Unsafe Behaviours Dataset" / "test")
+SAFE_TEST = Path(os.environ.get("D6_SAFE_TEST", str(DEFAULT_TEST)))
 cards = json.loads((ROOT/"cards.json").read_text("utf8"))
-video = BASE/"ICT_datasets/SafeUnsafe_subset/test/0_safe_walkway_violation/0_te21.mp4"
+video = SAFE_TEST / "0_safe_walkway_violation" / "0_te21.mp4"
 main = "EVT-0_te21-001"
 gap = "EVT-0_te23-001"
 sessions = {}
@@ -50,6 +54,33 @@ def frame(data):
     finally:
         cap.release()
 
+def judgeable(img):
+    """画面是否具备可判读条件。返回 (ok, reason)。
+
+    阈值与 eval/boundary_cases.py 同源：亮度、对比度、遮挡比例、高频噪声。
+    这里只用纯 CV 统计量，不做安全结论。
+    """
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    luma = float(gray.mean())
+    if cv2.Laplacian(img, cv2.CV_64F).var() < 10:
+        return False, "画面过于模糊或不可用"
+    if luma < 45:
+        return False, "画面过暗（欠曝）"
+    if luma > 205:
+        return False, "画面过曝"
+    small = cv2.resize(gray, (320, 180))
+    lap = cv2.Laplacian(small, cv2.CV_32F, ksize=3)
+    blurred = cv2.blur(np.abs(lap), (21, 21))
+    if float((blurred < 1.5).mean()) > 0.30:
+        return False, "画面被大面积遮挡"
+    grad = cv2.Sobel(small, cv2.CV_32F, 1, 0, ksize=3) ** 2 + \
+        cv2.Sobel(small, cv2.CV_32F, 0, 1, ksize=3) ** 2
+    flat = grad < np.percentile(grad, 40)
+    if flat.any() and float(np.abs(lap)[flat].mean()) > 42.99:
+        return False, "画面高频噪声过强"
+    return True, None
+
+
 def assess(data, previous):
     event = data["event"]
     card = cards[event]
@@ -57,9 +88,14 @@ def assess(data, previous):
     img,source,ms = frame(data)
     missing = list(card["pending"])
     notes = []
-    if img is None or cv2.Laplacian(img,cv2.CV_64F).var()<10:
-        notes.append("画面不可用或过于模糊，请补拍。")
+    if img is None:
+        notes.append("画面不可用，请补拍。")
         missing.append("clear_frame")
+    else:
+        ok, reason = judgeable(img)
+        if not ok:
+            notes.append("{}，请补拍。".format(reason))
+            missing.append("clear_frame")
     if source=="camera":
         notes.append("摄像头画面与事件的对应关系须人工确认。")
         missing.append("verify_camera_target")

@@ -10,6 +10,11 @@
 | `build_manifest.py` | 合并 `m1_work/samples.csv` 与 `week2/evaluation-lock.json`，逐条核对 sha256 |
 | `metrics.py` | 按清单计算指标，输出 `metrics.json` 与 `METRICS.md` |
 | `metrics.json` / `METRICS.md` | 最近一次运行的原始数据与可读报表 |
+| `boundary_cases.py` | 第 8 天：筛查 57 段通道片段（亮度/对比度/遮挡/噪声），并派生 4 组受控退化变体 |
+| `rule_version_cases.py` | 第 9 天：同一原片不同时长区间对照 SOP v1/v2/v3 的判定差异 |
+| `failure_branches.py` | 第 10 天：注入超时、500、断连、参数错误等 7 类失败，核对下游不编造结论 |
+| `noise_robustness.py` | 第 6 天：不同信噪比下的能量 VAD 与「缺音频」分支 |
+| `protocol_acceptance.py` | 第 6 天：按 Nexent 客户端顺序走一遍 MCP 协议（initialize→tools/list→tools/call） |
 
 ## 两套清单为什么合成一份
 
@@ -62,7 +67,28 @@ python eval\build_manifest.py     # 生成清单并核对 sha256（数据集变�
 python eval\build_manifest.py --check   # 只校验：数据集是否仍与清单一致
 python eval\metrics.py            # 全部指标（含回放时延，约 15 秒）
 python eval\metrics.py --no-replay      # 跳过回放时延（约 2 秒）
+
+# 第 6–10 天缺口补齐对应的验证脚本
+python eval\boundary_cases.py --degraded-only   # 复用真实筛查结果，只重做受控退化变体
+python eval\rule_version_cases.py               # v1/v2 时长门槛 + v3 许可要求
+python eval\failure_branches.py                 # 7 类工具/服务失败
+python eval\noise_robustness.py                 # 信噪比扫描 + 缺音频分支
+python eval\protocol_acceptance.py              # MCP 协议级验收
+python day6\record_browser_evidence.py          # 把浏览器会话日志整理成验收记录
 ```
+
+### 第 6–10 天补齐了什么
+
+| 天 | 缺口 | 做了什么 | 证据文件 |
+|---|---|---|---|
+| 6 | 真机噪声 / 真实浏览器 / Nexent 联调 | 在真实浏览器里跑通双轮（文字输入）并记录 ready/firstAudio 时间；用 SNR 扫描与空转写验证缺音频分支；用标准库按 Nexent 客户端顺序验证 MCP 协议 | `day6/evidence-browser.json`、`noise_robustness.json`、`protocol_acceptance.json` |
+| 8 | 噪声/遮挡样例 | 筛查 57 段真实片段（亮度 100–124、遮挡代理 0、高频 39.3 峰值，**0 条命中阈值**），并从 0_te21 派生 occlusion/dark/blowout/noise 四组变体，四组都被 day6 的 `judgeable()` 判为不可判读 | `boundary_cases.csv/json`、`m1_work/out/review/boundary-degraded.jpg` |
+| 9 | 新旧事件视频 | 同一原片 3.0s / 7.5s 两段区间对照：v1 都告警，v2 只有 7.5s 告警；v3 日期另要求作业许可 | `rule_version_cases.csv/json`、`m1_work/out/clips/rule_versions/` |
+| 10 | 工具失败分支 | 真实 d2 服务 + 4 个故障桩，7 类失败全部归 `tool_failed` 或 `not_found`，下游一律 `review_required` 且 `decision=None` | `failure_branches.json` |
+
+**仍未验证（环境限制）**：真机麦克风与噪声下的 ASR 准确率（无输入设备、无 funasr/SenseVoice）、
+Nexent 平台侧绑定与对话（需平台账号）。这两项在 `noise_robustness.json` 与
+`protocol_acceptance.json` 里以 `null` + 原因记录，不填数字。
 
 数据集换位置时设 `DATASET_ROOT`，见 [m1_work/README.md](../m1_work/README.md)。
 
