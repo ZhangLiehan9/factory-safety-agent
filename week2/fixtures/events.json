@@ -1,0 +1,120 @@
+{
+  "EVT-0_te21-001": {
+    "status": "review_required",
+    "event_id": "EVT-0_te21-001",
+    "camera_id": "CAM-A01",
+    "observations": [
+      "\u4eba\u5458\u6cbf\u7eff\u8272\u5b89\u5168\u901a\u9053\u533a\u57df\u884c\u8d70"
+    ],
+    "evidence": {
+      "asset_id": "VID-SAFE-0_te21",
+      "source_uri": "saferaw://test/0_safe_walkway_violation/0_te21.mp4",
+      "start_ms": 1000,
+      "end_ms": 8500,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/play?video=0_te21&start=1.0&end=8.5"
+    },
+    "rule": {
+      "version": "v2.0",
+      "clause": "\u7b2c 1 \u6761",
+      "effective_on": "2026-01-01",
+      "simulated": true,
+      "trigger": "confirmed_crossing_longer_than_5_seconds",
+      "original": "origin/C:SOP_v2.0.docx"
+    },
+    "work_order_id": "WO-20260310-01",
+    "pending": [
+      "confirmed_crossing",
+      "confirmed_crossing_duration"
+    ],
+    "device_id": "DEV-A01",
+    "work_order_original": "origin/C:\u5de5\u5355\u8bb0\u5f55.xlsx#Sheet!A2:G2"
+  },
+  "EVT-4_te5-001": {
+    "status": "no_alert",
+    "event_id": "EVT-4_te5-001",
+    "camera_id": "CAM-A01",
+    "observations": [
+      "\u540c\u673a\u4f4d\u4eba\u5458\u6cbf\u8f66\u95f4\u901a\u9053\u5730\u9762\u6b63\u5e38\u901a\u884c"
+    ],
+    "evidence": {
+      "asset_id": "VID-SAFE-4_te5",
+      "source_uri": "saferaw://test/4_safe_walkway/4_te5.mp4",
+      "start_ms": 3800,
+      "end_ms": 9800,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/play?video=4_te5&start=3.8&end=9.8"
+    },
+    "rule": {
+      "version": "v2.0",
+      "clause": "\u7b2c 1 \u6761",
+      "effective_on": "2026-01-01",
+      "simulated": true,
+      "trigger": "confirmed_crossing_longer_than_5_seconds",
+      "original": "origin/C:SOP_v2.0.docx"
+    },
+    "work_order_id": "WO-20260310-03",
+    "pending": []
+  },
+  "EVT-0_te23-001": {
+    "status": "review_required",
+    "event_id": "EVT-0_te23-001",
+    "camera_id": "CAM-A02",
+    "observations": [
+      "\u7eff\u80cc\u5fc3\u4eba\u5458\u6cbf\u9ec4\u8272\u6807\u7ebf\u4e00\u4fa7\u7684\u8bbe\u5907\u901a\u9053\u884c\u8d70\uff0c\u53f3\u4fa7\u7eff\u8272\u901a\u9053\u4e3a\u7a7a"
+    ],
+    "evidence": {
+      "asset_id": "VID-SAFE-0_te23",
+      "source_uri": "saferaw://test/0_safe_walkway_violation/0_te23.mp4",
+      "start_ms": 500,
+      "end_ms": 7000,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/play?video=0_te23&start=0.5&end=7.0"
+    },
+    "rule": {
+      "version": "v2.0",
+      "clause": "\u7b2c 1 \u6761",
+      "effective_on": "2026-01-01",
+      "simulated": true,
+      "trigger": "confirmed_crossing_longer_than_5_seconds",
+      "original": "origin/C:SOP_v2.0.docx"
+    },
+    "work_order_id": null,
+    "pending": [
+      "authorization_work_order"
+    ]
+  },
+  "EVT-0_te29-001": {
+    "status": "review_required",
+    "event_id": "EVT-0_te29-001",
+    "camera_id": "CAM-A03",
+    "observations": [
+      "\u76ee\u6807\u8fc7\u8fdc\u8fc7\u5c0f\uff0c\u65e0\u6cd5\u5224\u8bfb\u662f\u5426\u8fdb\u5165\u901a\u9053\u533a\u57df"
+    ],
+    "evidence": {
+      "asset_id": "VID-SAFE-0_te29",
+      "source_uri": "saferaw://test/0_safe_walkway_violation/0_te29.mp4",
+      "start_ms": 0,
+      "end_ms": 6500,
+      "time_base": "original_video",
+      "playback_url": "http://127.0.0.1:28084/play?video=0_te29&start=0.0&end=6.5"
+    },
+    "rule": {
+      "version": "v2.0",
+      "clause": "\u7b2c 1 \u6761",
+      "effective_on": "2026-01-01",
+      "simulated": true,
+      "trigger": "confirmed_crossing_longer_than_5_seconds",
+      "original": "origin/C:SOP_v2.0.docx"
+    },
+    "work_order_id": null,
+    "pending": [
+      "judgeable_video"
+    ]
+  },
+  "EVT-NOT-FOUND-001": {
+    "status": "not_found",
+    "facts": {},
+    "evidence": []
+  }
+}
