@@ -168,6 +168,13 @@ def report(require_review=False):
                    else "待确认 {} 条{}".format(
                        len(pending), "" if not require_review else "（--require-review）")))
 
+    # 7 机位/区域编码
+    no_cam = [e["event_id"] for e in evs["events"]
+              if e.get("camera_id") in (None, "", "CAM-UNKNOWN")]
+    checks.append(("机位区域编码", not no_cam,
+                   "全部已分配" if not no_cam
+                   else "{} 条未分配".format(len(no_cam))))
+
     # 样例覆盖
     roles = {}
     for e in evs["events"]:
@@ -193,9 +200,10 @@ def report(require_review=False):
         "全部已确认" if not pending else "待确认 {} 条（见 samples.csv）".format(len(pending))))
     for e in evs["events"]:
         review = (e.get("annotation_review") or {}).get("status", "pending")
-        print("  {:<20} [{}] {:>6.2f}-{:>6.2f}s  {:>10}  复核={}".format(
+        print("  {:<20} [{}] {:>6.2f}-{:>6.2f}s  {:>10}  {} {} 复核={}".format(
             e["event_id"], e.get("sample_role", "-"), e["start_time"],
-            e["end_time"], e["insufficient_reason"], review))
+            e["end_time"], e["insufficient_reason"], e.get("camera_id", "-"),
+            e.get("area_id", "-"), review))
     for item in bad_range + [("uri", x) for x in bad_uri]:
         print("  ! {}".format(item))
     for item in missing[:5]:

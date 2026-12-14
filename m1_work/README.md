@@ -26,6 +26,8 @@ python m1_work\play.py --event-id EVT-0_te29-001  # 按 ID 回放原片区间
 python m1_work\extract.py --asset-id VID-SAFE-0_te21 --start 1.0 --end 8.5 --clip-out m1_work\out\clips\x.mp4
 python m1_work\review.py                          # 生成复核联系表 + 待复核清单
 python m1_work\review.py --confirm VID-SAFE-0_te21 --by 张三   # 写入复核记录
+python m1_work\views.py                           # 视角分组（缓存到 out/views.json）
+python m1_work\views.py --check                   # 聚类结果与 camera_map.json 交叉校验
 python -m pytest tests -q                         # 单元测试
 ```
 
@@ -76,6 +78,8 @@ m1_work/
 ├── events.py          # 候选事件生成
 ├── play.py            # 按 event_id 回放原片证据
 ├── review.py          # 人工复核：生成联系表 + 写回签字记录
+├── views.py           # 机位（视角）分组与 camera_id/area_id 解析
+├── camera_map.json    # 视角/面板类 -> camera_id / area_id / device_id（取自 C 侧）
 ├── run_m1.py          # 一键跑通 + 验收报告
 ├── samples.csv        # 人工标注的正例/反例/缺证样例（区间 + 复核签字）
 └── out/
@@ -125,8 +129,12 @@ m1_work/
   "end_time": 6.5,
   "time_base": "original_video",
   "offset_from_original": 0.0,
-  "camera_id": "CAM-UNKNOWN",
-  "area_id": "AREA-UNKNOWN",
+  "camera_id": "CAM-A01",
+  "area_id": "AREA-A",
+  "device_id": "DEV-A01",
+  "view_group": "V4",
+  "camera_source": "camera_map.json:view",
+  "camera_status": "pending_team_confirmation",
   "event_type": "walkway_violation",
   "observations": ["目标过远过小，无法判读是否进入通道区域"],
   "facts": [],
@@ -164,6 +172,9 @@ m1_work/
 | `facts` / `inferences` | 画面可见事实与模型推断分字段，M1 均为空 |
 | `evidence_status` | M1 统一为 `insufficient`，因为尚未做过检测与核验；原因写入 `insufficient_reason` |
 | `label_source` | `dataset_label`：事件类型来自目录标签，不是模型判断 |
+| `camera_id` / `area_id` / `device_id` | 来自 `camera_map.json`（C 侧 `机位编码映射_待确认.csv`），状态 `pending_team_confirmation` |
+| `view_group` | 机位视角组；通道类按视角、面板类按 `label_dir` 映射 |
+| `camera_source` | `camera_map.json:view` / `camera_map.json:label_dir` / `cluster_only` / `unassigned` |
 | `annotation_review` | 复核签字记录；`status=confirmed` 才可确认区间有效 |
 
 ### 原片↔片段映射 `mappings/clip_map.csv`
@@ -184,6 +195,34 @@ offset_from_original, duration, clip_duration_actual, duration_error, codec, bac
 **帧率口径**：`effective_fps = nb_frames / duration`。本数据集容器标称帧率（如 25）
 与实际不符（如 24.11），用标称帧率换算时间会在 10 秒片子累积约 0.4 秒误差。
 
+## 机位与区域编码
+
+数据集**没有**任何相机或区域标注（691 个文件全是 mp4，无标注文件），所以编码只能来自
+项目内部约定：
+
+- **权威来源**：[camera_map.json](./camera_map.json)，成员与编码取自 C 侧
+  `机位编码映射_待确认.csv`，状态 `pending_team_confirmation`；
+- **交叉校验**：`views.py` 用背景聚类（逐片段中值帧 + 平均绝对差 < 8.0）独立算一遍，
+  `python m1_work/views.py --check` 输出两者差异，**不一致时以 camera_map 为准**。
+
+当前 6 条样例的分配结果：
+
+| 样例 | 视角 | camera_id | area_id | device_id |
+|---|---|---|---|---|
+| 0_te21 / 4_te5 / 4_te6 | V4 | `CAM-A01` | `AREA-A` | `DEV-A01` |
+| 0_te23 | V2 | `CAM-A02` | `AREA-A` | `DEV-A02` |
+| 0_te29 / 0_te16 | V3 | `CAM-A03` | `AREA-A` | `DEV-A03` |
+
+交叉校验的已知差异（4 段，均不影响主案例）：
+
+| 样例 | camera_map | 本地聚类 | 结论 |
+|---|---|---|---|
+| 0_te30、0_te31 | V3 | V1 | 平均距离 V3 核心 4.95 < V1 核心 5.93，采信 V3 |
+| 4_te4、4_te19 | 未登记 | 独立视角 | 无确认机位，保持 `CAM-UNKNOWN` |
+
+> 这批片段都是同一条车间走廊、机位高度相近，背景差异是连续的，自动聚类无法可靠区分
+> 相邻机位；因此相机归属必须由台账确认，聚类只作提示。
+
 ## M1 验收对照（本机实测）
 
 | 检查项 | 标准 | 实测 |
@@ -194,6 +233,7 @@ offset_from_original, duration, clip_duration_actual, duration_error, codec, bac
 | 时间定位 | 区间合法且不超出原片时长 | 6/6 |
 | 关键帧 | 全部生成 | 18/18 |
 | 可回放原片段 | 每个事件都能导出片段 | 6/6，时长误差 ≤ 0.022 s（< 1 帧） |
+| 机位区域编码 | 事件带 `camera_id`/`area_id` | 6/6 已分配（`CAM-A01/A02/A03`） |
 | 人工复核签字 | 6 条样例均需复核人确认 | **待确认 6 条**（`--require-review` 会判不通过） |
 
 验收报告由 `python m1_work/run_m1.py` 直接输出，退出码 0 表示技术链路通过；
@@ -209,7 +249,9 @@ offset_from_original, duration, clip_duration_actual, duration_error, codec, bac
   （`label_source=dataset_label`）。这是 M1 的占位，D3 后替换。
 - **未安装 ffprobe**：`has_audio` 由 cv2 探测，恒为 false。本数据集确认全部无音轨，
   但对新数据不可靠；装有 ffprobe 的机器会自动恢复准确判断。
-- **`camera_id` / `area_id` 为 UNKNOWN**：待与数据图谱侧统一编码规则后填充。
+- **`camera_id` / `area_id` 为 `pending_team_confirmation`**：编码取自 C 侧映射表，
+  尚未经团队签字；`views.py --check` 会列出 4 段边界样例的归属差异。
+- **4_te4 / 4_te19 无机位**：C 侧未登记，本地聚类为独立视角，事件卡保持 `CAM-UNKNOWN`。
 - **末帧边界**：容器标称时长略大于可解码时长，超出范围的关键帧会用末帧代替并标记
   `clamped`，`time` 保持原片时间不变、`actual_time` 记录实际取到的时刻。
 - **派生片段为 mp4v 重编码**：无 ffmpeg 时的降级路径，画面质量低于原片，仅用于回放定位。

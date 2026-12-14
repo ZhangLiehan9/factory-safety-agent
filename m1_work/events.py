@@ -17,7 +17,7 @@ import sys
 from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from m1_work import config  # noqa: E402
+from m1_work import config, views  # noqa: E402
 from m1_work.extract import build_evidence, load_inventory  # noqa: E402
 
 # sample_role -> 缺证原因（M1 尚未接入检测与 VLM，证据状态一律 insufficient）
@@ -49,6 +49,7 @@ def detect_events(asset, start, end, keyframe_times=None):
         return []
 
     evidence = build_evidence(asset, start, end, keyframe_times)
+    cam = views.resolve_camera(asset)
     return [{
         "event_id": "EVT-{}-001".format(asset["original_sample_id"]),
         "schema_version": config.SCHEMA_VERSION,
@@ -61,8 +62,12 @@ def detect_events(asset, start, end, keyframe_times=None):
         "end_time": evidence["end_time"],
         "time_base": "original_video",
         "offset_from_original": evidence["offset_from_original"],
-        "camera_id": "CAM-UNKNOWN",
-        "area_id": "AREA-UNKNOWN",
+        "camera_id": cam["camera_id"],
+        "area_id": cam["area_id"],
+        "device_id": cam["device_id"],
+        "view_group": cam["view_group"],
+        "camera_source": cam["source"],
+        "camera_status": cam["status"],
         "event_type": asset["event_type"],
         "observations": [],
         "facts": [],
@@ -131,6 +136,7 @@ def build_catalog(inv):
         asset = inv[asset_id]
         if not asset["decodable"] or asset["event_type"] == "unknown":
             continue
+        cam = views.resolve_camera(asset)
         events.append({
             "event_id": "EVT-{}-001".format(asset["original_sample_id"]),
             "schema_version": config.SCHEMA_VERSION,
@@ -143,8 +149,12 @@ def build_catalog(inv):
             "end_time": asset["duration"],
             "time_base": "original_video",
             "offset_from_original": 0.0,
-            "camera_id": "CAM-UNKNOWN",
-            "area_id": "AREA-UNKNOWN",
+            "camera_id": cam["camera_id"],
+            "area_id": cam["area_id"],
+            "device_id": cam["device_id"],
+            "view_group": cam["view_group"],
+            "camera_source": cam["source"],
+            "camera_status": cam["status"],
             "event_type": asset["event_type"],
             "observations": [],
             "facts": [],

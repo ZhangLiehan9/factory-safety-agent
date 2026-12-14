@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-11-23T23:45:41",
+  "generated_at": "2026-12-14T10:55:00",
   "time_base": "original_video",
   "total": 6,
   "events": [
@@ -16,8 +16,12 @@
       "end_time": 8.5,
       "time_base": "original_video",
       "offset_from_original": 1.0,
-      "camera_id": "CAM-UNKNOWN",
-      "area_id": "AREA-UNKNOWN",
+      "camera_id": "CAM-A01",
+      "area_id": "AREA-A",
+      "device_id": "DEV-A01",
+      "view_group": "V4",
+      "camera_source": "camera_map.json:view",
+      "camera_status": "pending_team_confirmation",
       "event_type": "walkway_violation",
       "observations": [
         "人员沿绿色安全通道区域行走"
@@ -71,8 +75,12 @@
       "end_time": 7.0,
       "time_base": "original_video",
       "offset_from_original": 0.5,
-      "camera_id": "CAM-UNKNOWN",
-      "area_id": "AREA-UNKNOWN",
+      "camera_id": "CAM-A02",
+      "area_id": "AREA-A",
+      "device_id": "DEV-A02",
+      "view_group": "V2",
+      "camera_source": "camera_map.json:view",
+      "camera_status": "pending_team_confirmation",
       "event_type": "walkway_violation",
       "observations": [
         "绿背心人员沿黄色标线一侧的设备通道行走，右侧绿色通道为空"
@@ -126,8 +134,12 @@
       "end_time": 9.8,
       "time_base": "original_video",
       "offset_from_original": 3.8,
-      "camera_id": "CAM-UNKNOWN",
-      "area_id": "AREA-UNKNOWN",
+      "camera_id": "CAM-A01",
+      "area_id": "AREA-A",
+      "device_id": "DEV-A01",
+      "view_group": "V4",
+      "camera_source": "camera_map.json:view",
+      "camera_status": "pending_team_confirmation",
       "event_type": "walkway_normal",
       "observations": [
         "同机位人员沿车间通道地面正常通行"
@@ -181,8 +193,12 @@
       "end_time": 6.5,
       "time_base": "original_video",
       "offset_from_original": 0.5,
-      "camera_id": "CAM-UNKNOWN",
-      "area_id": "AREA-UNKNOWN",
+      "camera_id": "CAM-A01",
+      "area_id": "AREA-A",
+      "device_id": "DEV-A01",
+      "view_group": "V4",
+      "camera_source": "camera_map.json:view",
+      "camera_status": "pending_team_confirmation",
       "event_type": "walkway_normal",
       "observations": [
         "同机位人员正常通行，未进入通道标线"
@@ -236,8 +252,12 @@
       "end_time": 6.5,
       "time_base": "original_video",
       "offset_from_original": 0.0,
-      "camera_id": "CAM-UNKNOWN",
-      "area_id": "AREA-UNKNOWN",
+      "camera_id": "CAM-A03",
+      "area_id": "AREA-A",
+      "device_id": "DEV-A03",
+      "view_group": "V3",
+      "camera_source": "camera_map.json:view",
+      "camera_status": "pending_team_confirmation",
       "event_type": "walkway_violation",
       "observations": [
         "目标过远过小，无法判读是否进入通道区域"
@@ -291,8 +311,12 @@
       "end_time": 8.9,
       "time_base": "original_video",
       "offset_from_original": 0.0,
-      "camera_id": "CAM-UNKNOWN",
-      "area_id": "AREA-UNKNOWN",
+      "camera_id": "CAM-A03",
+      "area_id": "AREA-A",
+      "device_id": "DEV-A03",
+      "view_group": "V3",
+      "camera_source": "camera_map.json:view",
+      "camera_status": "pending_team_confirmation",
       "event_type": "walkway_violation",
       "observations": [
         "区间内未见可判读的人员目标"

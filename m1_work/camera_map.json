@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1",
+  "source": "机位编码映射_待确认.csv（C 侧）",
+  "status": "pending_team_confirmation",
+  "note": "视角成员取自 C 侧映射表；本地背景聚类仅作交叉校验，不一致的边界样例见 views.py --check",
+  "views": {
+    "V1": {
+      "camera_id": null, "area_id": "AREA-A", "device_id": null,
+      "note": "主案例未使用，暂不分配 camera_id",
+      "members": ["0_te1", "0_te2", "0_te3", "0_te4", "0_te5", "0_te6",
+                  "0_te12", "0_te13", "0_te14", "0_te18", "0_te19", "0_te20",
+                  "0_te25", "0_te26", "0_te27", "0_te28",
+                  "4_te10", "4_te11", "4_te12", "4_te13", "4_te14", "4_te15",
+                  "4_te16", "4_te17", "4_te18"]
+    },
+    "V2": {
+      "camera_id": "CAM-A02", "area_id": "AREA-A", "device_id": "DEV-A02",
+      "note": "0_te23 与 4_te9 同视角（背景差 0.00）",
+      "members": ["0_te22", "0_te23", "4_te1", "4_te2", "4_te3", "4_te7",
+                  "4_te8", "4_te9", "4_te21", "4_te22", "4_te23", "4_te24", "4_te25"]
+    },
+    "V3": {
+      "camera_id": "CAM-A03", "area_id": "AREA-A", "device_id": "DEV-A03",
+      "note": "两条画面缺证样例所在视角",
+      "members": ["0_te15", "0_te16", "0_te17", "0_te24", "0_te29", "0_te30",
+                  "0_te31", "0_te32"]
+    },
+    "V4": {
+      "camera_id": "CAM-A01", "area_id": "AREA-A", "device_id": "DEV-A01",
+      "note": "0_te21 与 4_te5/4_te6 同视角，正反例可比",
+      "members": ["0_te21", "4_te5", "4_te6", "4_te20"]
+    },
+    "V5": {
+      "camera_id": null, "area_id": "AREA-A", "device_id": null,
+      "note": "主案例未使用，暂不分配 camera_id",
+      "members": ["0_te7", "0_te8", "0_te9"]
+    },
+    "V6": {
+      "camera_id": null, "area_id": "AREA-A", "device_id": null,
+      "note": "主案例未使用，暂不分配 camera_id",
+      "members": ["0_te10", "0_te11"]
+    }
+  },
+  "unlisted": {
+    "4_te4": "C 侧未列出；本地聚类为独立视角，未确认对应机位",
+    "4_te19": "C 侧未列出；本地聚类为独立视角，未确认对应机位"
+  },
+  "label_dirs": {
+    "2_opened_panel cover": {
+      "camera_id": "CAM-B01", "area_id": "AREA-B", "device_id": "DEV-B01",
+      "note": "配电柜面板开闭，未参与通道视角聚类"
+    },
+    "6_closed_panel_cover": {
+      "camera_id": "CAM-B01", "area_id": "AREA-B", "device_id": "DEV-B01",
+      "note": "配电柜面板开闭，未参与通道视角聚类"
+    }
+  }
+}

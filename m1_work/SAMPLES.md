@@ -6,14 +6,18 @@
 
 ## 一、首批样例（6 个事件，区间为人工复核）
 
-| event_id | 原样本 | 划分 | 角色 | 区间(s) | 事件类型 | 证据状态 | 选样依据 |
-|---|---|---|---|---|---|---|---|
-| EVT-0_te21-001 | 0_te21 | test | 正例 | 1.00–8.50 | walkway_violation | insufficient | 人员沿绿色安全通道区域行走 |
-| EVT-0_te23-001 | 0_te23 | test | 正例 | 0.50–7.00 | walkway_violation | insufficient | 人员沿通道标线区域行走，远端进入画面 |
-| EVT-4_te5-001 | 4_te5 | test | 相似反例 | 3.80–9.80 | walkway_normal | insufficient | 同机位人员沿车间通道地面正常通行 |
-| EVT-4_te6-001 | 4_te6 | test | 相似反例 | 0.50–6.50 | walkway_normal | insufficient | 同机位人员正常通行，未进入通道标线 |
-| EVT-0_te29-001 | 0_te29 | test | 缺证 | 0.00–6.50 | walkway_violation | insufficient | 目标过远过小，无法判读是否进入通道区域 |
-| EVT-0_te16-001 | 0_te16 | test | 缺证 | 0.00–8.90 | walkway_violation | insufficient | 区间内未见可判读的人员目标 |
+| event_id | 原样本 | 划分 | 角色 | 区间(s) | 事件类型 | 视角 | camera / area | 证据状态 |
+|---|---|---|---|---|---|---|---|---|
+| EVT-0_te21-001 | 0_te21 | test | 正例 | 1.00–8.50 | walkway_violation | V4 | CAM-A01 / AREA-A | insufficient |
+| EVT-0_te23-001 | 0_te23 | test | 正例 | 0.50–7.00 | walkway_violation | V2 | CAM-A02 / AREA-A | insufficient |
+| EVT-4_te5-001 | 4_te5 | test | 相似反例 | 3.80–9.80 | walkway_normal | V4 | CAM-A01 / AREA-A | insufficient |
+| EVT-4_te6-001 | 4_te6 | test | 相似反例 | 0.50–6.50 | walkway_normal | V4 | CAM-A01 / AREA-A | insufficient |
+| EVT-0_te29-001 | 0_te29 | test | 缺证 | 0.00–6.50 | walkway_violation | V3 | CAM-A03 / AREA-A | insufficient |
+| EVT-0_te16-001 | 0_te16 | test | 缺证 | 0.00–8.90 | walkway_violation | V3 | CAM-A03 / AREA-A | insufficient |
+
+机位编码来自 [camera_map.json](./camera_map.json)（C 侧 `机位编码映射_待确认.csv`），
+状态 `pending_team_confirmation`；视角归属经本地背景聚类交叉校验，差异见
+[README](./README.md)「机位与区域编码」。
 
 区间来源写入 `events.json` 的 `range_source=manual_review`，对应
 [samples.csv](./samples.csv)；关键帧时间取 `起点 / 中点 / 终点`。
@@ -95,7 +99,7 @@
 
 | 缺口 | 影响 | 应对 |
 |---|---|---|
-| `camera_id` / `area_id` 未定 | 事件卡字段为 UNKNOWN | 待数据图谱侧给编码规则后填充 |
+| `camera_id` 状态为待确认 | 事件卡字段未经团队签字 | C 侧已给 `CAM-A01/A02/A03`，团队确认后把 `camera_status` 改为 `confirmed` |
 | 全部无音轨 | 语音交互无素材 | 中文现场对话必须受控自采 |
 | 无区域多边形标注 | 无法自动判定越界 | D3 起人工划定通道区域（`zones/`） |
 | 缺证样例为「目标不可判读」 | 未覆盖遮挡/光照异常 | D8 从长片截取遮挡区间或用受控录制补充 |
@@ -104,7 +108,8 @@
 
 ## 五、待团队确认
 
-1. `camera_id` / `area_id` 编码规则（阻塞 M2 事件卡字段）。
+1. 机位编码 `CAM-A01/A02/A03` + `AREA-A` 签字（当前 `pending_team_confirmation`）。
 2. 评测口径：召回率以「视频段」还是「事件」为单位计数。
 3. 缺证样例的验收标准：`evidence_status=insufficient` 时允许输出的信息边界。
 4. 6 条样例的区间与角色（见 `samples.csv` 的 `review_status` 列），需复核人签字。
+5. 边界样例 `0_te30`、`0_te31` 的视角归属（camera_map 记 V3，本地聚类记 V1）。
