@@ -15,6 +15,7 @@
 | `day4/` | 第 4 天现场自录音视频验收：中文转写、现场指代到设备、缺画面分支 | 音视频（B） |
 | `day6/` | 第 6 天现场双轮研判与取帧演示服务 | 音视频（B） |
 | `week2/` | 第二周联调：历史溯源 MCP、规则版本、发布记录、评测清单、回归 | 音视频（B） |
+| `eval/` | **统一评测清单与指标**：18 条清单（主案例 6 + 感知集 12）、自动生成的指标报表 | 音视频（B） |
 | `nexent-handoff/` | Nexent 联调交接：D1 冒烟服务、D2 巡检取证服务与 Skill | Nexent（A） |
 | `neo4j-c-validation/` | 图谱取证验证：事件→图谱记录、原片播放服务 | 数据图谱（C） |
 | `第3天-事件联调/`、`验收记录/` | 第 3–5 天事件联调与单机演示验收原始记录 | A/B/C |
@@ -36,6 +37,19 @@ python -m pytest tests -q
 数据位置默认 `datasets/Video Dataset for Safe and Unsafe Behaviours/Safe and Unsafe
 Behaviours Dataset`，换机器时设 `DATASET_ROOT` 即可，代码无需改动。详见
 [m1_work/README.md](./m1_work/README.md)。
+
+### 1.1 评测清单与指标
+
+```powershell
+python eval\build_manifest.py        # 生成/校验 18 条统一清单（含 sha256）
+python eval\metrics.py               # 计算指标，写 eval/metrics.json 与 METRICS.md
+```
+
+指标按 `purpose` 分开报告：`main_case`（6 条，有区间与签字）与 `perception`
+（12 条，只有目录标签）。当前实测：解码 691/691、事件 URI 可解析 6/6、
+关键帧时间误差 p50 11.95 ms / max 21.7 ms、片段时长误差 p50 0.012 s。
+**召回率与误报率未测**——区间来自人工标注，用目录标签算召回等于循环论证，
+接入检测模型后按同一份清单重算。详见 [eval/README.md](./eval/README.md)。
 
 ### 2 D2 巡检取证服务（仅标准库）
 
