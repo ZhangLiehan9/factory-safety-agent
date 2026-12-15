@@ -1,0 +1,66 @@
+<!doctype html><meta charset=utf-8><title>现场研判 · D6</title>
+<style>body{max-width:850px;margin:5vh auto;background:#102431;color:#eef6fb;font:17px/1.7 system-ui}button,input,select{padding:10px;border-radius:6px;border:0;margin:5px;font-size:16px}button{background:#72e3cd;cursor:pointer}video,img{max-width:47%}article{background:#19384a;padding:18px;margin:10px;white-space:pre-wrap}small{color:#9ed7ef}</style>
+<h1>现场研判 · 安全通道</h1>
+<small>模拟台账 · 语音识别可能由浏览器云服务处理。提交后本机保存转写和关键帧。请仅使用获准的测试素材。</small><p>
+<select id="evt"><option>EVT-0_te21-001</option><option>EVT-0_te23-001</option></select>
+<button onclick="location.reload()">新建会话</button>
+<button id="cam">开启摄像头</button>
+<p><video autoplay muted playsinline></video><img id="pic">
+<p><input id="q" size="35" value="为什么报警？"><button id="send">提交</button><button id="talk">中文语音提问</button>
+<button onclick="$('q').value='工单编号是 WO-20260310-01'">填入主案工单</button>
+<div id="msg"></div><small id="session"></small><section></section>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video')
+let sid='',stream
+$('cam').onclick=async()=>{
+ try{
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').textContent='开启摄像头';return}
+ stream=await navigator.mediaDevices.getUserMedia({video:true});v.srcObject=stream;$('cam').textContent='关闭摄像头'
+ }catch(e){$('msg').textContent='摄像头不可用，当前使用原片演示'}
+}
+function capture(){
+ let image=null
+ if(stream && v.videoWidth){
+ let c=document.createElement('canvas');c.width=640;c.height=640*v.videoHeight/v.videoWidth
+ c.getContext('2d').drawImage(v,0,0,c.width,c.height);image=c.toDataURL('image/jpeg').split(',')[1]}
+ return {image,at:Date.now(),source:stream?'camera':'replay',ms:4000}
+}
+function busy(b){for(let k of ['send','talk','cam','evt'])$(k).disabled=b||k==='evt'&&!!sid}
+async function post(path,data){
+ let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error(await r.text());return r.json()}
+async function submit(start,frame,end,mode){
+ busy(true)
+ try{
+ let text=$('q').value,asr=Date.now()
+ let r=await post('/turn',{sid,event:$('evt').value,start,end,mode,text,...frame})
+ sid=r.sid;$('session').textContent='会话 '+sid
+ $('msg').textContent=r.source==='camera'?'现场关键帧 · 待确认':r.source==='replay'?'原片演示 · '+r.original_ms+' ms':'缺少画面'
+ if(r.frame)$('pic').src='/frame/'+sid+'?n='+r.turn;else $('pic').removeAttribute('src')
+ let a=document.createElement('article')
+ a.textContent='第 '+r.turn+' 轮 · '+text+'\n'+r.reply+'\n'+r.card.camera_id+' · '+(r.card.device_id||'设备待确认')+' · SOP '+r.rule.version+' '+r.rule.clause+' · '+(r.card.work_order_id||'无工单')+'\n待核验 '+r.missing.join(' / ')
+ document.querySelector('section').prepend(a)
+ let t={sid,turn:r.turn,end,asr,ready:Date.now()}
+ await post('/timing',t)
+ if(window.speechSynthesis){
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(r.reply);u.lang='zh-CN'
+ u.onstart=()=>post('/timing',{...t,firstAudio:Date.now()})
+ u.onerror=()=>post('/timing',{...t,tts:'failed'})
+ speechSynthesis.speak(u)}
+ }catch(e){$('msg').textContent=e.message}finally{busy(false)}
+}
+$('send').onclick=()=>submit(Date.now(),capture(),Date.now(),'text')
+$('talk').onclick=()=>{
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!R){$('msg').textContent='此浏览器无语音识别，请使用文字';return}
+ window.speechSynthesis?.cancel()
+ let rec=new R(),start=Date.now(),frame=capture(),end,done=false
+ rec.lang='zh-CN'
+ rec.onspeechstart=()=>{start=Date.now();frame=capture()}
+ rec.onspeechend=()=>end=Date.now()
+ rec.onresult=e=>{done=true;$('q').value=e.results[0][0].transcript;submit(start,frame,end||Date.now(),'voice')}
+ rec.onerror=e=>$('msg').textContent='识别失败，请重试或输入文字 '+e.error
+ rec.onend=()=>{if(!done)busy(false)}
+ rec.start();busy(true);$('msg').textContent='正在听，请说话…'
+}
+</script>

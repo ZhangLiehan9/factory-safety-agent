@@ -1,0 +1,140 @@
+[
+  {
+    "class_name": "lookup_applicable_rule",
+    "name": "lookup_applicable_rule",
+    "description": "lookup_applicable_rule (simulated D2 evidence)",
+    "description_zh": null,
+    "inputs": "{'event_type': {'type': 'string', 'description': 'see tool description'}, 'area_id': {'type': 'string', 'description': 'see tool description'}, 'occurred_at': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-safety-d2",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "get_work_order",
+    "name": "get_work_order",
+    "description": "get_work_order (simulated D2 evidence)",
+    "description_zh": null,
+    "inputs": "{'device_id': {'type': 'string', 'description': 'see tool description'}, 'area_id': {'type': 'string', 'description': 'see tool description'}, 'occurred_at': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-safety-d2",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "get_permit",
+    "name": "get_permit",
+    "description": "get_permit (simulated D2 evidence)",
+    "description_zh": null,
+    "inputs": "{'work_order_id': {'type': 'string', 'description': 'see tool description'}, 'area_id': {'type': 'string', 'description': 'see tool description'}, 'occurred_at': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-safety-d2",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "get_event_evidence",
+    "name": "get_event_evidence",
+    "description": "Get original video timing and graph records by event ID.",
+    "description_zh": null,
+    "inputs": "{'event_id': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-safety-d3",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "get_event_evidence_d3",
+    "name": "get_event_evidence_d3",
+    "description": "Get original video timing and Neo4j records for a candidate event ID.",
+    "description_zh": null,
+    "inputs": "{'event_id': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-safety-d3",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "get_session_observation_d4",
+    "name": "get_session_observation_d4",
+    "description": "Return archived aligned audio and frame for a Day 4 session.",
+    "description_zh": null,
+    "inputs": "{'session_id': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-safety-d4",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "lookup_walkway_rule_d4",
+    "name": "lookup_walkway_rule_d4",
+    "description": "Select C's simulated Area A walkway SOP on a YYYY-MM-DD business date.",
+    "description_zh": null,
+    "inputs": "{'area_id': {'type': 'string', 'description': 'see tool description'}, 'occurred_on': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-safety-d4",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "KnowledgeBaseSearchTool",
+    "name": "knowledge_base_search",
+    "description": "Performs a local knowledge base search based on your query then returns the top search results. A tool for retrieving domain-specific knowledge, documents, and information stored in the local knowledge base. Use this tool when users ask questions related to specialized knowledge, technical documentation, domain expertise, personal notes, or any information that has been indexed in the knowledge base. Suitable for queries requiring access to stored knowledge that may not be publicly available.",
+    "description_zh": "执行本地知识库检索并返回最相关的结果。",
+    "inputs": "{\"query\": {\"type\": \"string\", \"description\": \"The search query to perform.\", \"description_zh\": \"要执行的搜索查询词\"}, \"index_names\": {\"type\": \"array\", \"description\": \"The list of index names to search\", \"description_zh\": \"要索引的知识库\", \"nullable\": true}}",
+    "output_type": "string",
+    "params": {
+      "top_k": 3,
+      "index_names": [
+        "1-3df12ba4d42d4940909e6719a2dc8cd6"
+      ],
+      "search_mode": "hybrid",
+      "rerank": false,
+      "rerank_model_name": ""
+    },
+    "source": "local",
+    "usage": null,
+    "metadata": {},
+    "labels": null
+  },
+  {
+    "class_name": "trace_history",
+    "name": "trace_history",
+    "description": "按事件ID查询模拟历史整改记录、设备、视频区间、反例与本机回放链接",
+    "description_zh": null,
+    "inputs": "{'event_id': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-history-w2",
+    "metadata": null,
+    "labels": null
+  },
+  {
+    "class_name": "check_rule",
+    "name": "check_rule",
+    "description": "按模拟事发日 YYYY-MM-DD、区域及作业查询已发布 SOP 与许可补证项",
+    "description_zh": null,
+    "inputs": "{'day': {'type': 'string', 'description': 'see tool description'}, 'area': {'type': 'string', 'description': 'see tool description'}, 'job': {'type': 'string', 'description': 'see tool description'}}",
+    "output_type": "object",
+    "params": {},
+    "source": "mcp",
+    "usage": "workshop-history-w2",
+    "metadata": null,
+    "labels": null
+  }
+]

@@ -1,0 +1,5 @@
+以下为 EVT-0_te21-001 的模拟历史整改记录，按顺序逐行列出：
+
+- id: EVT-H01，device: DEV-A01，kind: 同类通道样例，action: 加设通道地面标识并安排班前会宣贯，local_playback: [视频回放](http://127.0.0.1:18089/clip/0_te21#t=1.0,8.5)  
+- id: EVT-H04，device: DEV-A01，kind: 同类通道样例，action: 模拟复核通道边界标识并登记复查结果，local_playback: [视频回放](http://127.0.0.1:18089/clip/0_te22#t=1.0,5.0)  
+- id: EVT-H03，device: DEV-A01，kind: 安全反例，action: 复核通道标线可视性并调整巡检路线，local_playback: [视频回放](http://127.0.0.1:18089/clip/4_te5#t=3.8,9.8)

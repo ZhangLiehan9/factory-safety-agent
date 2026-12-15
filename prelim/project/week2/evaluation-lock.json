@@ -1,0 +1,86 @@
+[
+  {
+    "asset": "0_te10",
+    "sha256": "99f7b8efdbd821f5a64a05d7943e6bbe1140b3b26cc33ee2433c432f1b0f2b62",
+    "group": "0_te10",
+    "expected": "通道异常候选",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "0_te11",
+    "sha256": "170a97c819e668d899e378e4ec1c417d89df8da3eff4373bf08f9698152babe1",
+    "group": "0_te11",
+    "expected": "通道异常候选",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "0_te12",
+    "sha256": "02c618a1b6de07dd3190de0b61f4227eceb523b74d0cfc3d79c784c4c66375b4",
+    "group": "0_te12",
+    "expected": "通道异常候选",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "0_te13",
+    "sha256": "2844649132f507a67d6bddc01eadc2ca0522d0819c779041c8945d93afb75beb",
+    "group": "0_te13",
+    "expected": "通道异常候选",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "0_te14",
+    "sha256": "e4fcd5d42a42d00daf4d8124f7470c45d8f8a5d7a9b067387633dae4044ca927",
+    "group": "0_te14",
+    "expected": "通道异常候选",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "0_te15",
+    "sha256": "8119e5b1a707dda191788ed3741a7089da52c84af60cb56e4d98a31e598bc1f9",
+    "group": "0_te15",
+    "expected": "通道异常候选",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "4_te10",
+    "sha256": "582e9e09d6cb8b5428128b195766efeb690d1644d4f7d88cef6faf3e81ccdb46",
+    "group": "4_te10",
+    "expected": "安全通道",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "4_te11",
+    "sha256": "dc6c421853a12624afd284f847947dee5a93232bb1ea1f7488af9e3509d902bc",
+    "group": "4_te11",
+    "expected": "安全通道",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "4_te12",
+    "sha256": "f78e3055b39b5a2daa3f39097c40efab9e94abae0750c09199a864027cdb8f76",
+    "group": "4_te12",
+    "expected": "安全通道",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "4_te13",
+    "sha256": "5449b7e5fd352956ba61549610a09af3095f01aa2e4ccf8983788ef8678abaa8",
+    "group": "4_te13",
+    "expected": "安全通道",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "4_te14",
+    "sha256": "c0367327dc8e9bc97cee1a6da5de90cb1edc5791aae9eb3d74c60b724a81a3d0",
+    "group": "4_te14",
+    "expected": "安全通道",
+    "label": "目录类别，不代表时长核验结论"
+  },
+  {
+    "asset": "4_te15",
+    "sha256": "4418d5c14f5834e78749149c3931e17ba9cf5abbf686b35f9b72e73e4a1b2025",
+    "group": "4_te15",
+    "expected": "安全通道",
+    "label": "目录类别，不代表时长核验结论"
+  }
+]

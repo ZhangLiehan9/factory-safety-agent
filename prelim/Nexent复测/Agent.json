@@ -1,0 +1,87 @@
+{
+  "agent_id": 5,
+  "agent_info": {
+    "5": {
+      "agent_id": 5,
+      "tenant_id": "98c3a617-a7c2-4298-a82c-509498970d16",
+      "name": "history_direct_1214",
+      "display_name": "车间历史整改-隔离复验",
+      "description": "仅按事件编号查询模拟历史整改，禁止混用其他记录",
+      "author": "1948231547@qq.com",
+      "max_steps": 3,
+      "requested_output_tokens": null,
+      "is_main_agent": true,
+      "provide_run_summary": false,
+      "allow_chat_metadata": false,
+      "enable_protocol_repair_retry": false,
+      "verification_config": {
+        "enabled": false,
+        "pass_score": 0.75,
+        "strictness": "balanced",
+        "fail_policy": "repair_then_controlled_summary",
+        "critical_events": [
+          "tool_precheck",
+          "tool_result",
+          "retrieval",
+          "code_execution",
+          "handoff",
+          "final_answer"
+        ],
+        "guardrail_config": {
+          "rules": [],
+          "enabled": false,
+          "default_action": "pass"
+        },
+        "max_final_rounds": 2,
+        "llm_verification_enabled": true,
+        "step_verification_enabled": true,
+        "final_verification_enabled": true
+      },
+      "context_policy": null,
+      "prompt": "你只查询模拟历史整改。缺少编号请追问。保持编号中的数字和下划线。第一步仅运行一行 Python 代码 print(trace_history(event_id=\"用户给出的完整事件编号\"))，替换引号中的值。第二步请直接以中文正文回答，不再运行代码。仅引用这一次返回的 items，按顺序逐行列出 id、device、kind、action 和 local_playback 原始链接。每条只列一次。若有error或items为空，立即以纯文本回复“该编号无匹配的模拟整改记录，请核对设备和事件编号。”此句就是最终答案，不计划下一步，不提查询工具，不输出上轮数据。禁止输出代码、XML、执行记录、历史上下文或其他事件。",
+      "enabled": true,
+      "tools": [
+        {
+          "class_name": "trace_history",
+          "name": "trace_history",
+          "description": "按事件ID查询模拟历史整改记录、设备、视频区间、反例与本机回放链接",
+          "description_zh": null,
+          "inputs": "{'event_id': {'type': 'string', 'description': 'see tool description'}}",
+          "output_type": "object",
+          "params": {},
+          "source": "mcp",
+          "usage": "workshop-history-w2",
+          "metadata": null,
+          "labels": null
+        }
+      ],
+      "managed_agents": [],
+      "model_ids": [
+        3
+      ],
+      "model_names": [
+        "车间安全-总控推理"
+      ],
+      "business_logic_model_id": null,
+      "business_logic_model_name": null,
+      "skill_names": [],
+      "model_params_override": {
+        "3": {
+          "extra_params": {
+            "enable_thinking": false
+          }
+        }
+      },
+      "greeting_message": "请输入完整事件编号",
+      "example_questions": [
+        "EVT-0_te21-001 以前怎么整改？"
+      ]
+    }
+  },
+  "mcp_info": [
+    {
+      "mcp_server_name": "workshop-history-w2",
+      "mcp_url": "http://mcp-host.invalid:18091/mcp"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "rows": [
+    {
+      "asset": "0_te10",
+      "target_ms": 3487.9032258064517,
+      "actual_ms": 3508.064516129032,
+      "error_ms": 20.1612903225805,
+      "elapsed_ms": 361.4605999991909,
+      "decoded": true
+    },
+    {
+      "asset": "0_te11",
+      "target_ms": 3487.9032258064517,
+      "actual_ms": 3508.064516129032,
+      "error_ms": 20.1612903225805,
+      "elapsed_ms": 226.71200000149838,
+      "decoded": true
+    },
+    {
+      "asset": "0_te12",
+      "target_ms": 3987.112364075715,
+      "actual_ms": 3987.112364075715,
+      "error_ms": 0.0,
+      "elapsed_ms": 235.17619999984163,
+      "decoded": true
+    },
+    {
+      "asset": "0_te13",
+      "target_ms": 3987.112364075715,
+      "actual_ms": 3987.112364075715,
+      "error_ms": 0.0,
+      "elapsed_ms": 283.1232999997155,
+      "decoded": true
+    },
+    {
+      "asset": "0_te14",
+      "target_ms": 3987.112364075715,
+      "actual_ms": 3987.112364075715,
+      "error_ms": 0.0,
+      "elapsed_ms": 233.53490000044985,
+      "decoded": true
+    },
+    {
+      "asset": "0_te15",
+      "target_ms": 4490.535642368103,
+      "actual_ms": 4470.3987112364075,
+      "error_ms": 20.136931131695746,
+      "elapsed_ms": 248.33899999975984,
+      "decoded": true
+    },
+    {
+      "asset": "4_te10",
+      "target_ms": 5014.095851792187,
+      "actual_ms": 5034.232782923882,
+      "error_ms": 20.136931131694837,
+      "elapsed_ms": 267.29990000058024,
+      "decoded": true
+    },
+    {
+      "asset": "4_te11",
+      "target_ms": 6000.805477245268,
+      "actual_ms": 6000.805477245268,
+      "error_ms": 0.0,
+      "elapsed_ms": 296.91409999941243,
+      "decoded": true
+    },
+    {
+      "asset": "4_te12",
+      "target_ms": 3503.8260169150226,
+      "actual_ms": 3503.8260169150226,
+      "error_ms": 0.0,
+      "elapsed_ms": 233.99359999893932,
+      "decoded": true
+    },
+    {
+      "asset": "4_te13",
+      "target_ms": 4289.1663310511485,
+      "actual_ms": 4309.303262182843,
+      "error_ms": 20.136931131694837,
+      "elapsed_ms": 239.52790000112145,
+      "decoded": true
+    },
+    {
+      "asset": "4_te14",
+      "target_ms": 3000.402738622634,
+      "actual_ms": 3020.5396697543297,
+      "error_ms": 20.136931131695746,
+      "elapsed_ms": 182.8272000002471,
+      "decoded": true
+    },
+    {
+      "asset": "4_te15",
+      "target_ms": 4007.249295207411,
+      "actual_ms": 3987.112364075715,
+      "error_ms": 20.136931131695746,
+      "elapsed_ms": 235.6627999997727,
+      "decoded": true
+    }
+  ],
+  "diff": {
+    "changes": [
+      {
+        "clause": "4",
+        "before": null,
+        "after": "AREA-A 检修须核对检修工单、作业许可有效期及许可覆盖区域。仅供模拟。",
+        "change": "新增"
+      }
+    ],
+    "concept": "作业许可",
+    "relation": [
+      "作业许可",
+      "覆盖",
+      "区域"
+    ],
+    "condition": "AREA-A 检修须补查许可、时效及区域",
+    "source": "SOP_v3.0.md §4",
+    "effective": "2026-04-01",
+    "sha256": "4846cc6a7ad6e7e907ee4419287ba055d2ca084dc6ed2f1d64f57983c9bd9a43"
+  },
+  "compare_ms": 28.418300000339514,
+  "python": "3.13.3"
+}
