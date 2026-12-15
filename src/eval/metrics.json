@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-12-14T17:10:43",
+  "manifest": {
+    "path": "src/eval/manifest.csv",
+    "total": 18,
+    "main_case": 6,
+    "perception": 12
+  },
+  "environment": {
+    "os": "Windows 11",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "cpu_threads": 16,
+    "python": "3.13.1",
+    "opencv": "5.0.0",
+    "ffmpeg_available": false,
+    "ffprobe_available": false,
+    "gpu_used": false,
+    "dataset_root": "D:\\factory-safety-agent\\datasets\\Video Dataset for Safe and Unsafe Behaviours\\Safe and Unsafe Behaviours Dataset",
+    "measured_at": "2026-12-14T17:10:43"
+  },
+  "video": {
+    "total": 691,
+    "decodable": 691,
+    "decode_success_rate": 1.0,
+    "has_audio": 0
+  },
+  "event": {
+    "total": 6,
+    "uri_resolvable": 6,
+    "uri_resolvable_rate": 1.0,
+    "non_video_uri": [],
+    "evidence_status": {
+      "insufficient": 6
+    }
+  },
+  "coverage": [
+    {
+      "purpose": "main_case",
+      "total": 6,
+      "covered": 6,
+      "missing": [],
+      "event_id_matches": 6
+    },
+    {
+      "purpose": "perception",
+      "total": 12,
+      "covered": 0,
+      "missing": [
+        "VID-SAFE-0_te10",
+        "VID-SAFE-0_te11",
+        "VID-SAFE-0_te12",
+        "VID-SAFE-0_te13",
+        "VID-SAFE-0_te14",
+        "VID-SAFE-0_te15",
+        "VID-SAFE-4_te10",
+        "VID-SAFE-4_te11",
+        "VID-SAFE-4_te12",
+        "VID-SAFE-4_te13",
+        "VID-SAFE-4_te14",
+        "VID-SAFE-4_te15"
+      ],
+      "event_id_matches": 0
+    }
+  ],
+  "localization": {
+    "keyframe_time_error_ms": {
+      "n": 18,
+      "p50": 11.95,
+      "max": 21.7,
+      "mean": 10.272
+    },
+    "keyframe_status": {
+      "ok": 18
+    },
+    "clip_duration_error_s": {
+      "n": 6,
+      "p50": 0.012,
+      "max": 0.022,
+      "mean": 0.0118
+    },
+    "clip_count": 6,
+    "offset_from_original_mismatch": 0
+  },
+  "replay_latency_ms": {
+    "n": 0,
+    "p50": null,
+    "max": null,
+    "mean": null
+  },
+  "interaction": {
+    "source": "src/onsite_review/验收.json",
+    "mode": "text（浏览器不支持识别时的输入路径）",
+    "turns": [
+      {
+        "case": "首轮提问",
+        "turn": 1,
+        "mode": "text",
+        "event_id": "EVT-0_te21-001",
+        "processing_ms": 532.58
+      },
+      {
+        "case": "第二轮追问",
+        "turn": 2,
+        "mode": "text",
+        "event_id": "EVT-0_te21-001",
+        "processing_ms": 377.11
+      },
+      {
+        "case": "缺证分支",
+        "turn": 1,
+        "mode": "text",
+        "event_id": "EVT-0_te23-001",
+        "processing_ms": 0.46
+      }
+    ],
+    "first_audio_latency_ms": null,
+    "note": "首音时延需真机麦克风实测，尚未采集；此处仅为文本模式完整响应时延"
+  },
+  "recall": {
+    "value": null,
+    "reason": "detector_not_connected",
+    "note": "事件区间来自人工标注，用标签计算召回等于循环论证；接入检测后重算"
+  },
+  "false_alarm": {
+    "value": null,
+    "reason": "detector_not_connected",
+    "note": "同理：当前 event_type 直接取自目录标签，误报率无意义"
+  },
+  "resources": {
+    "gpu": "未使用（纯 CPU）",
+    "peak_rss_mb": 44.4
+  }
+}

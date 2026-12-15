@@ -6,11 +6,11 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "eval"))
+sys.path.insert(0, os.path.join(ROOT, "src", "eval"))
 
 import build_manifest  # noqa: E402
 
-MANIFEST = os.path.join(ROOT, "eval", "manifest.csv")
+MANIFEST = os.path.join(ROOT, "src", "eval", "manifest.csv")
 
 
 def load_rows():

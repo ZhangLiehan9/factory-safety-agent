@@ -7,7 +7,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "eval"))
+sys.path.insert(0, os.path.join(ROOT, "src", "eval"))
 
 import failure_branches  # noqa: E402
 import rule_version_cases  # noqa: E402
@@ -38,7 +38,7 @@ def test_decide_ok_when_all_sufficient():
 
 
 def test_rule_version_rows_pass_expectations():
-    path = os.path.join(ROOT, "eval", "rule_version_cases.json")
+    path = os.path.join(ROOT, "src", "eval", "rule_version_cases.json")
     if not os.path.isfile(path):
         pytest.skip("未生成 rule_version_cases.json")
     with open(path, encoding="utf-8") as f:
@@ -48,7 +48,7 @@ def test_rule_version_rows_pass_expectations():
 
 def test_rule_version_short_does_not_alert_under_v2():
     rows = {}
-    with open(os.path.join(ROOT, "eval", "rule_version_cases.csv"),
+    with open(os.path.join(ROOT, "src", "eval", "rule_version_cases.csv"),
               encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
             rows[(row["case_id"], row["applied_version"])] = row["decision"]

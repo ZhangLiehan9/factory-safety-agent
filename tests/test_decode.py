@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-from m1_work import config, decode
+from video_pipeline import config, decode
 
 SAMPLE = os.path.join(config.DATASET_ROOT, "test", "0_safe_walkway_violation",
                       "0_te21.mp4")

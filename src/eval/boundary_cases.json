@@ -1,0 +1,67 @@
+{
+  "generated_at": "2026-12-15T14:28:54",
+  "real_total": 57,
+  "real_flagged": 0,
+  "flagged_assets": [],
+  "luma_mean": {
+    "min": 100.41,
+    "p50": 115.74,
+    "max": 124.18
+  },
+  "occlusion_ratio_max": 0.0,
+  "hf_flat_max": 39.299,
+  "thresholds": {
+    "dark_luma": 45.0,
+    "blowout_luma": 205.0,
+    "low_contrast_std": 22.0,
+    "occlusion_ratio": 0.3,
+    "noise_mad_k": 4.0,
+    "noise_floor": 8.0
+  },
+  "degraded_cases": [
+    {
+      "degradation": "occlusion",
+      "triggered": "occlusion",
+      "path": "src/video_pipeline/out/degraded/0_te21-occlusion.mp4"
+    },
+    {
+      "degradation": "dark",
+      "triggered": "lighting_dark;low_contrast",
+      "path": "src/video_pipeline/out/degraded/0_te21-dark.mp4"
+    },
+    {
+      "degradation": "blowout",
+      "triggered": "lighting_blowout",
+      "path": "src/video_pipeline/out/degraded/0_te21-blowout.mp4"
+    },
+    {
+      "degradation": "noise",
+      "triggered": "noise",
+      "path": "src/video_pipeline/out/degraded/0_te21-noise.mp4"
+    }
+  ],
+  "noise_threshold": 42.99,
+  "system_branch": [
+    {
+      "degradation": "occlusion",
+      "ok": false,
+      "reason": "画面被大面积遮挡"
+    },
+    {
+      "degradation": "dark",
+      "ok": false,
+      "reason": "画面过暗（欠曝）"
+    },
+    {
+      "degradation": "blowout",
+      "ok": false,
+      "reason": "画面过曝"
+    },
+    {
+      "degradation": "noise",
+      "ok": false,
+      "reason": "画面高频噪声过强"
+    }
+  ],
+  "system_branch_all_insufficient": true
+}

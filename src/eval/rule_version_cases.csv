@@ -1,0 +1,10 @@
+﻿case_id,asset_id,range,start_time,end_time,duration_s,crossing,simulated_date,expected_version,version_scope,applied_version,decision,missing,requires_permit,permit_missing,clip_path,expect_note
+RV-01,VID-SAFE-0_te21,short,1.0,4.0,3.0,True,2025-12-31,v1,通道 SOP v1.0（2025-01-01）：确认越界即告警,v1.0,alert,,False,,src/video_pipeline/out/clips/rule_versions/0_te21-short.mp4,确认越界 3.0s：v1 告警 / v2 未达 5 秒不告警
+RV-01,VID-SAFE-0_te21,short,1.0,4.0,3.0,True,2026-03-10,v2,通道 SOP v2.0（2026-01-01）：越界需持续 >5 秒,v2.0,no_alert,,False,,src/video_pipeline/out/clips/rule_versions/0_te21-short.mp4,确认越界 3.0s：v1 告警 / v2 未达 5 秒不告警
+RV-01,VID-SAFE-0_te21,short,1.0,4.0,3.0,True,2026-04-10,v3,检修许可 v3.0（2026-04-01）：AREA-A 检修另需作业许可；通道门槛仍按 v2,v2.0,no_alert,,True,作业许可及覆盖范围,src/video_pipeline/out/clips/rule_versions/0_te21-short.mp4,确认越界 3.0s：v1 告警 / v2 未达 5 秒不告警
+RV-02,VID-SAFE-0_te21,long,1.0,8.5,7.5,True,2025-12-31,v1,通道 SOP v1.0（2025-01-01）：确认越界即告警,v1.0,alert,,False,,src/video_pipeline/out/clips/rule_versions/0_te21-long.mp4,确认越界 7.5s：v1 与 v2 均告警
+RV-02,VID-SAFE-0_te21,long,1.0,8.5,7.5,True,2026-03-10,v2,通道 SOP v2.0（2026-01-01）：越界需持续 >5 秒,v2.0,alert,,False,,src/video_pipeline/out/clips/rule_versions/0_te21-long.mp4,确认越界 7.5s：v1 与 v2 均告警
+RV-02,VID-SAFE-0_te21,long,1.0,8.5,7.5,True,2026-04-10,v3,检修许可 v3.0（2026-04-01）：AREA-A 检修另需作业许可；通道门槛仍按 v2,v2.0,alert,,True,作业许可及覆盖范围,src/video_pipeline/out/clips/rule_versions/0_te21-long.mp4,确认越界 7.5s：v1 与 v2 均告警
+RV-03,VID-SAFE-4_te5,long,1.0,8.5,7.5,False,2025-12-31,v1,通道 SOP v1.0（2025-01-01）：确认越界即告警,v1.0,no_alert,,False,,src/video_pipeline/out/clips/rule_versions/4_te5-long.mp4,安全反例：未确认越界，三个版本均不告警
+RV-03,VID-SAFE-4_te5,long,1.0,8.5,7.5,False,2026-03-10,v2,通道 SOP v2.0（2026-01-01）：越界需持续 >5 秒,v2.0,no_alert,,False,,src/video_pipeline/out/clips/rule_versions/4_te5-long.mp4,安全反例：未确认越界，三个版本均不告警
+RV-03,VID-SAFE-4_te5,long,1.0,8.5,7.5,False,2026-04-10,v3,检修许可 v3.0（2026-04-01）：AREA-A 检修另需作业许可；通道门槛仍按 v2,v2.0,no_alert,,True,作业许可及覆盖范围,src/video_pipeline/out/clips/rule_versions/4_te5-long.mp4,安全反例：未确认越界，三个版本均不告警

@@ -2,7 +2,7 @@ import os
 
 import pytest
 
-from m1_work import paths
+from video_pipeline import paths
 
 
 def test_uri_roundtrip_plain():

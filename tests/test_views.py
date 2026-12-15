@@ -1,6 +1,6 @@
 import pytest
 
-from m1_work import views
+from video_pipeline import views
 
 
 def asset(sample_id, label_dir="0_safe_walkway_violation"):
