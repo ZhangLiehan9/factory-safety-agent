@@ -1,0 +1,13 @@
+{
+  "session": {
+    "session_id": "SITE-MISSING-VIDEO",
+    "event_id": "EVT-4_te5-001",
+    "status": "review_required",
+    "missing": [
+      "video"
+    ],
+    "follow_up": [
+      "请补拍被指向设备或通道，画面中需同时看清对象和附近标线。"
+    ]
+  }
+}

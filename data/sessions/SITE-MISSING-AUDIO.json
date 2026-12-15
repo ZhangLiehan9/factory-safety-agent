@@ -1,0 +1,13 @@
+{
+  "session": {
+    "session_id": "SITE-MISSING-AUDIO",
+    "event_id": "EVT-4_te5-001",
+    "status": "review_required",
+    "missing": [
+      "audio"
+    ],
+    "follow_up": [
+      "请重新录制中文问句，并确认麦克风已采集到语音。"
+    ]
+  }
+}

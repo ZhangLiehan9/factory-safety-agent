@@ -1,0 +1,156 @@
+{
+  "session": {
+    "session_id": "SITE-ACC-A01",
+    "event_id": "EVT-0_te21-001",
+    "simulated_pairing": false,
+    "recording": "recordings/video1.mp4",
+    "operator_note": "0-3s 两台设备同框；3-5s 镜头转向 DEV-A01；6-15s 手指指向 DEV-A01，画面清晰展示编号与盖板状态。",
+    "expect_present": true,
+    "expect_device_id": "DEV-A01",
+    "transcript": "这个面板的盖板是开着还是关着？",
+    "transcript_language": "zh",
+    "audio_window_seconds": [
+      0.0,
+      15.093
+    ],
+    "observation_window_seconds": [
+      12.093,
+      15.093
+    ],
+    "frame_requested_seconds": 13.093,
+    "frame_actual_seconds": 13.125,
+    "frame": "SITE-ACC-A01-keyframe.jpg",
+    "label_scan": {
+      "step_seconds": 0.25,
+      "sampled_frames": 12,
+      "reads": [
+        {
+          "frame_time": 12.343,
+          "strategy": "tophat-51",
+          "rect": [
+            516,
+            262,
+            293,
+            109
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 31937
+        },
+        {
+          "frame_time": 12.593,
+          "strategy": "tophat-51",
+          "rect": [
+            519,
+            261,
+            294,
+            110
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 32340
+        },
+        {
+          "frame_time": 12.843,
+          "strategy": "tophat-51",
+          "rect": [
+            527,
+            262,
+            292,
+            110
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 32120
+        },
+        {
+          "frame_time": 13.093,
+          "strategy": "tophat-51",
+          "rect": [
+            533,
+            261,
+            299,
+            110
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 32890
+        },
+        {
+          "frame_time": 13.843,
+          "strategy": "tophat-51",
+          "rect": [
+            535,
+            267,
+            294,
+            106
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 31164
+        },
+        {
+          "frame_time": 14.343,
+          "strategy": "tophat-51",
+          "rect": [
+            542,
+            265,
+            291,
+            105
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 30555
+        },
+        {
+          "frame_time": 14.843,
+          "strategy": "tophat-51",
+          "rect": [
+            549,
+            263,
+            294,
+            108
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 31752
+        }
+      ],
+      "read_count": 7
+    },
+    "visual_descriptor": {
+      "mean_value": 127.17,
+      "dark_ratio": 0.0972,
+      "saturated_ratio": 0.0038
+    },
+    "status": "ok",
+    "referent": {
+      "device_id": "DEV-A01",
+      "method": "label_ocr_multistrategy_tesseract",
+      "votes": {
+        "DEV-A01": 7
+      },
+      "keyframe_label_reads": [
+        {
+          "strategy": "tophat-51",
+          "rect": [
+            533,
+            264,
+            292,
+            106
+          ],
+          "raw_text": "DEV-A01",
+          "device_id": "DEV-A01",
+          "area": 30952
+        }
+      ],
+      "keyframe_confirms_referent": true
+    },
+    "cover_state": {
+      "verdict": "closed",
+      "confidence": "low",
+      "needs_human_check": true,
+      "basis": "heuristic: dark_ratio=0.0972 vs threshold 0.18; threshold calibrated on n=2 labelled keyframes only"
+    }
+  }
+}

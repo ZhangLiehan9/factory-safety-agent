@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factory-safety-agent"
+version = "0.2.0"
+description = "车间安全资产认知智能体：视频证据定位、现场研判、规则判定与历史溯源"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+    "opencv-python>=4.8",
+    "numpy>=1.26",
+    "httpx>=0.27",
+    "mcp>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "psutil", "openpyxl", "python-docx"]
+asr = ["funasr"]
+vision = ["ultralytics", "pytesseract"]
+neo4j = ["neo4j>=5"]
+
+[project.scripts]
+safety-agent = "safety_agent.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+safety_agent = ["web/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

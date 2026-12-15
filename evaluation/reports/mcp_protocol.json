@@ -1,0 +1,132 @@
+{
+  "generated_at": "2026-12-15T15:31:22",
+  "protocol": "MCP streamable HTTP（JSON-RPC over HTTP POST）",
+  "flow": [
+    "initialize",
+    "tools/list",
+    "tools/call"
+  ],
+  "checks": [
+    {
+      "check": "initialize",
+      "ok": true,
+      "detail": {
+        "name": "workshop-safety-agent",
+        "version": "1.30.0"
+      }
+    },
+    {
+      "check": "tools/list 包含正式工具",
+      "ok": true,
+      "detail": [
+        "get_event_evidence",
+        "lookup_applicable_rule",
+        "get_work_order",
+        "get_permit",
+        "get_session_observation",
+        "trace_history",
+        "check_rule"
+      ]
+    },
+    {
+      "check": "旧工具名保留兼容别名",
+      "ok": true,
+      "detail": [
+        "get_event_evidence_d3",
+        "get_session_observation_d4",
+        "resolve_referent_d4",
+        "get_session_observation_d6"
+      ]
+    },
+    {
+      "check": "每个工具声明必填参数",
+      "ok": true,
+      "detail": {
+        "get_event_evidence": [
+          "event_id"
+        ],
+        "lookup_applicable_rule": [
+          "event_type",
+          "area_id",
+          "occurred_at"
+        ],
+        "get_work_order": [
+          "device_id",
+          "area_id",
+          "occurred_at"
+        ],
+        "get_permit": [
+          "work_order_id",
+          "area_id",
+          "occurred_at"
+        ],
+        "get_session_observation": [
+          "session_id"
+        ],
+        "trace_history": [
+          "event_id"
+        ],
+        "check_rule": [
+          "day",
+          "area",
+          "job"
+        ]
+      }
+    },
+    {
+      "check": "事件证据 EVT-0_te21-001",
+      "ok": true,
+      "detail": "EVT-0_te21-001"
+    },
+    {
+      "check": "规则版本边界 v1.0 / v2.0 / v3.0",
+      "ok": true,
+      "detail": [
+        "v1.0",
+        "v2.0",
+        "v3.0"
+      ]
+    },
+    {
+      "check": "工单查询命中",
+      "ok": true,
+      "detail": "WO-20260310-01"
+    },
+    {
+      "check": "缺工单返回 not_found",
+      "ok": true,
+      "detail": "not_found"
+    },
+    {
+      "check": "许可查询命中",
+      "ok": true,
+      "detail": "PERMIT-20260410-01"
+    },
+    {
+      "check": "缺许可返回 not_found",
+      "ok": true,
+      "detail": "not_found"
+    },
+    {
+      "check": "历史溯源",
+      "ok": true,
+      "detail": [
+        "EVT-H01",
+        "EVT-H04",
+        "EVT-H03"
+      ]
+    },
+    {
+      "check": "check_rule 返回 v3 且要求许可",
+      "ok": true,
+      "detail": {
+        "version": "v3.0",
+        "check_permit": true
+      }
+    }
+  ],
+  "passed": true,
+  "not_covered": [
+    "Nexent 平台侧注册与智能体绑定与对话记录（需平台账号）"
+  ]
+}

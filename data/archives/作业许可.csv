@@ -1,0 +1,4 @@
+﻿permit_id,work_order_id,area_id,device_id,valid_from,valid_to,state,备注
+PERMIT-20260410-01,WO-20260410-01,AREA-A,DEV-A01,2026-04-10,2026-04-10,valid,模拟档案；v3 检修许可有效分支
+PERMIT-20260401-02,WO-20260410-01,AREA-B,DEV-B01,2026-04-01,2026-04-10,valid,模拟档案；覆盖区域不匹配（AREA-B）
+PERMIT-20251231-03,WO-20260410-01,AREA-A,DEV-A01,2025-12-31,2025-12-31,expired,模拟档案；许可已过期

@@ -1,0 +1,221 @@
+{
+  "session": {
+    "session_id": "SITE-ACC-A02",
+    "event_id": "EVT-0_te23-001",
+    "simulated_pairing": false,
+    "recording": "recordings/video3.mp4",
+    "operator_note": "0-3s DEV-A01（盖板关闭）与 DEV-A02（盖板打开）同框；3-5s 镜头转向 DEV-A02；6-15s 手指指向 DEV-A02，看清编号与盖板状态。",
+    "expect_present": true,
+    "expect_device_id": "DEV-A02",
+    "transcript": "这个面板的盖板是开着还是关着？",
+    "transcript_language": "zh",
+    "audio_window_seconds": [
+      0.0,
+      15.093
+    ],
+    "observation_window_seconds": [
+      12.093,
+      15.093
+    ],
+    "frame_requested_seconds": 14.593,
+    "frame_actual_seconds": 14.625,
+    "frame": "SITE-ACC-A02-keyframe.jpg",
+    "label_scan": {
+      "step_seconds": 0.25,
+      "sampled_frames": 12,
+      "reads": [
+        {
+          "frame_time": 12.093,
+          "strategy": "tophat-31",
+          "rect": [
+            361,
+            328,
+            211,
+            41
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8651
+        },
+        {
+          "frame_time": 12.343,
+          "strategy": "tophat-31",
+          "rect": [
+            360,
+            328,
+            212,
+            41
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8692
+        },
+        {
+          "frame_time": 12.593,
+          "strategy": "tophat-31",
+          "rect": [
+            359,
+            328,
+            212,
+            41
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8692
+        },
+        {
+          "frame_time": 12.843,
+          "strategy": "tophat-31",
+          "rect": [
+            358,
+            328,
+            212,
+            41
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8692
+        },
+        {
+          "frame_time": 13.093,
+          "strategy": "tophat-31",
+          "rect": [
+            357,
+            327,
+            213,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8946
+        },
+        {
+          "frame_time": 13.343,
+          "strategy": "tophat-31",
+          "rect": [
+            356,
+            327,
+            213,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8946
+        },
+        {
+          "frame_time": 13.593,
+          "strategy": "tophat-31",
+          "rect": [
+            356,
+            327,
+            212,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8904
+        },
+        {
+          "frame_time": 13.843,
+          "strategy": "tophat-31",
+          "rect": [
+            357,
+            327,
+            213,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8946
+        },
+        {
+          "frame_time": 14.093,
+          "strategy": "tophat-31",
+          "rect": [
+            357,
+            327,
+            213,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8946
+        },
+        {
+          "frame_time": 14.343,
+          "strategy": "tophat-31",
+          "rect": [
+            357,
+            327,
+            213,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8946
+        },
+        {
+          "frame_time": 14.593,
+          "strategy": "tophat-31",
+          "rect": [
+            357,
+            327,
+            213,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8946
+        },
+        {
+          "frame_time": 14.843,
+          "strategy": "tophat-31",
+          "rect": [
+            357,
+            327,
+            212,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8904
+        }
+      ],
+      "read_count": 12
+    },
+    "visual_descriptor": {
+      "mean_value": 104.29,
+      "dark_ratio": 0.3156,
+      "saturated_ratio": 0.0019
+    },
+    "status": "ok",
+    "referent": {
+      "device_id": "DEV-A02",
+      "method": "label_ocr_multistrategy_tesseract",
+      "votes": {
+        "DEV-A02": 12
+      },
+      "keyframe_label_reads": [
+        {
+          "strategy": "tophat-31",
+          "rect": [
+            357,
+            327,
+            213,
+            42
+          ],
+          "raw_text": "DEV-A02",
+          "device_id": "DEV-A02",
+          "area": 8946
+        }
+      ],
+      "keyframe_confirms_referent": true
+    },
+    "cover_state": {
+      "verdict": "open",
+      "confidence": "low",
+      "needs_human_check": true,
+      "basis": "heuristic: dark_ratio=0.3156 vs threshold 0.18; threshold calibrated on n=2 labelled keyframes only"
+    }
+  }
+}

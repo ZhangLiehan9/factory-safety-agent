@@ -1,0 +1,206 @@
+{
+  "generated_at": "2026-12-15T15:31:26",
+  "client_timeout_s": 1.0,
+  "cases": [
+    {
+      "case": "control_ok",
+      "url": "http://127.0.0.1:60054/mcp",
+      "expect": "sufficient",
+      "result": {
+        "evidence_status": "sufficient",
+        "error": null,
+        "detail": {
+          "status": "ok",
+          "facts": {
+            "event_id": "EVT-0_te21-001",
+            "event_type": "walkway_violation",
+            "area_id": "AREA-A",
+            "device_id": "DEV-A01",
+            "camera_id": "CAM-A01",
+            "observations": [
+              "人员沿绿色安全通道区域行走"
+            ],
+            "graph": {
+              "status": "not_configured",
+              "records": []
+            }
+          },
+          "evidence": [
+            {
+              "asset_id": "VID-SAFE-0_te21",
+              "source_uri": "saferaw://test/0_safe_walkway_violation/0_te21.mp4",
+              "start_ms": 1000,
+              "end_ms": 8500,
+              "time_base": "original_video",
+              "playback_url": "http://127.0.0.1:18080/play?uri=saferaw%3A%2F%2Ftest%2F0_safe_walkway_violation%2F0_te21.mp4&start=1.0&end=8.5"
+            }
+          ],
+          "is_simulated": true
+        },
+        "elapsed_ms": 25.8
+      },
+      "decide": {
+        "status": "ok",
+        "decision": "candidate",
+        "missing": [],
+        "reason": null,
+        "message": "证据齐备"
+      }
+    },
+    {
+      "case": "bad_params",
+      "url": "http://127.0.0.1:60054/mcp",
+      "expect": "tool_failed",
+      "expect_error": "rpc_error",
+      "result": {
+        "evidence_status": "tool_failed",
+        "error": "rpc_error",
+        "detail": "Error executing tool get_event_evidence: 1 validation error for get_event_evidenceArguments\nevent_id\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing",
+        "elapsed_ms": 14.3
+      },
+      "decide": {
+        "status": "review_required",
+        "decision": null,
+        "missing": [
+          "get_event_evidence"
+        ],
+        "reason": "tool_failed",
+        "message": "取证工具不可用，保留已有证据并转人工复核"
+      }
+    },
+    {
+      "case": "unknown_tool",
+      "url": "http://127.0.0.1:60054/mcp",
+      "expect": "tool_failed",
+      "expect_error": "rpc_error",
+      "result": {
+        "evidence_status": "tool_failed",
+        "error": "rpc_error",
+        "detail": "Unknown tool: no_such_tool",
+        "elapsed_ms": 16.0
+      },
+      "decide": {
+        "status": "review_required",
+        "decision": null,
+        "missing": [
+          "get_event_evidence"
+        ],
+        "reason": "tool_failed",
+        "message": "取证工具不可用，保留已有证据并转人工复核"
+      }
+    },
+    {
+      "case": "not_found",
+      "url": "http://127.0.0.1:60054/mcp",
+      "expect": "not_found",
+      "result": {
+        "evidence_status": "not_found",
+        "error": null,
+        "detail": {
+          "status": "not_found",
+          "facts": {},
+          "evidence": [],
+          "is_simulated": true
+        },
+        "elapsed_ms": 3.2
+      },
+      "decide": {
+        "status": "review_required",
+        "decision": null,
+        "missing": [
+          "get_event_evidence"
+        ],
+        "reason": "not_found",
+        "message": "未查到对应记录，不做推断"
+      }
+    },
+    {
+      "case": "timeout",
+      "url": "http://127.0.0.1:60066/mcp",
+      "expect": "tool_failed",
+      "expect_error": "timeout",
+      "result": {
+        "evidence_status": "tool_failed",
+        "error": "timeout",
+        "detail": "socket timeout",
+        "elapsed_ms": 1009.1
+      },
+      "decide": {
+        "status": "review_required",
+        "decision": null,
+        "missing": [
+          "get_event_evidence"
+        ],
+        "reason": "tool_failed",
+        "message": "取证工具不可用，保留已有证据并转人工复核"
+      }
+    },
+    {
+      "case": "http_500",
+      "url": "http://127.0.0.1:60069/mcp",
+      "expect": "tool_failed",
+      "expect_error": "http_error",
+      "result": {
+        "evidence_status": "tool_failed",
+        "error": "http_error",
+        "detail": "HTTP 500",
+        "elapsed_ms": 13.6
+      },
+      "decide": {
+        "status": "review_required",
+        "decision": null,
+        "missing": [
+          "get_event_evidence"
+        ],
+        "reason": "tool_failed",
+        "message": "取证工具不可用，保留已有证据并转人工复核"
+      }
+    },
+    {
+      "case": "bad_json",
+      "url": "http://127.0.0.1:60071/mcp",
+      "expect": "tool_failed",
+      "expect_error": "bad_json",
+      "result": {
+        "evidence_status": "tool_failed",
+        "error": "bad_json",
+        "detail": "<html>upstream error</html>",
+        "elapsed_ms": 15.1
+      },
+      "decide": {
+        "status": "review_required",
+        "decision": null,
+        "missing": [
+          "get_event_evidence"
+        ],
+        "reason": "tool_failed",
+        "message": "取证工具不可用，保留已有证据并转人工复核"
+      }
+    },
+    {
+      "case": "reset",
+      "url": "http://127.0.0.1:60073/mcp",
+      "expect": "tool_failed",
+      "expect_error": "connection_reset",
+      "result": {
+        "evidence_status": "tool_failed",
+        "error": "connection_reset",
+        "detail": "RemoteDisconnected: Remote end closed connection without response",
+        "elapsed_ms": 1.2
+      },
+      "decide": {
+        "status": "review_required",
+        "decision": null,
+        "missing": [
+          "get_event_evidence"
+        ],
+        "reason": "tool_failed",
+        "message": "取证工具不可用，保留已有证据并转人工复核"
+      }
+    }
+  ],
+  "checks": {
+    "passed": true,
+    "problems": []
+  }
+}

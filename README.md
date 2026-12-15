@@ -1,118 +1,127 @@
 # 车间安全资产认知智能体
 
-> [初赛作品与复现说明](deliverables/prelim/README.md) · [开发设计文档](deliverables/prelim/开发设计文档.pdf) · [Nexent 实机复测](deliverables/prelim/Nexent复测/复测说明.md)
+把车间录像、设备台账、作业工单与安全规程接成一条可检索、可关联、可复核的证据链：
+从视频中定位候选事件并给出原片区间，由规则引擎按事发日判定适用 SOP 版本，智能体再
+查当时的授权工单、作业许可与历史整改记录；支持现场语音追问与历史溯源。
 
-把车间录像、设备台账、作业工单和安全规程接成一条可检索、可关联、可复核的证据链：
-从视频里发现候选事件，给出事件卡与原片区间，再由智能体查当时的设备、授权与规则，
-最后支持现场语音追问与历史溯源。
+> 业务档案（SOP、设备台账、工单、整改、许可）为课程设计**模拟数据**；公开视频与模拟
+> 档案之间是**模拟关联**，不是真实企业记录。详见 [docs/data.md](./docs/data.md)。
 
-本文件说明仓库结构与复跑方式。业务方案见
-[车间安全资产认知智能体项目实施方案](<./docs/车间安全资产认知智能体项目实施方案 (1).md>)，音视频分工与里程碑见 [音视频与交互任务与里程碑.md](./docs/音视频与交互任务与里程碑.md)，其余文档见 [`docs/`](./docs/DATASETS.md)。
+## 能力与模块
+
+| 模块 | 职责 |
+|---|---|
+| `src/safety_agent/media` | 数据集接入：`saferaw://` URI、解码、抽帧、片段导出、机位视角映射 |
+| `src/safety_agent/events` | 事件真源（`data/events/events.json`）与事件卡派生 |
+| `src/safety_agent/rules` | 规则引擎：SOP 版本选择、5 秒越界门槛、v3 检修许可 |
+| `src/safety_agent/archive` | 模拟档案仓库与 SOP 版本审核/发布状态 |
+| `src/safety_agent/review` | 现场研判：两轮追问、画面可判读性、缺证分支、取帧、会话 |
+| `src/safety_agent/history` | 历史溯源：整改记录 → 历史事件 → 原片片段 |
+| `src/safety_agent/graph` | Neo4j 图谱取证（可选） |
+| `src/safety_agent/service` | 统一服务：HTTP API + MCP 工具 + 静态页面 |
+| `evaluation/` | 评测清单、指标与 9 个验证场景（报告见 `evaluation/reports/`） |
+| `tools/` | 档案、图谱脚本、知识库文本与标注复核工具 |
+| `data/` | 标注、事件真源、模拟档案、图谱脚本、知识库文本、现场归档会话 |
+| `docs/` | 架构、契约、数据、评测、运维与分工文档 |
+| `deploy/nexent/` | Nexent 侧的 Skill 与提示词 |
+| `deliverables/prelim/` | 初赛提交包（设计文档、Nexent 配置与复测材料） |
 
 ## 目录
 
-| 目录 | 内容 | 主责 |
-|---|---|---|
-| `src/video_pipeline/` | **视频最小链路**：691 段解码清单、候选事件、关键帧、原片↔片段映射、按 `event_id` 回放、机位编码、人工复核 | 音视频（B） |
-| `src/onsite_acceptance/` | 第 4 天现场自录音视频验收：中文转写、现场指代到设备、缺画面分支 | 音视频（B） |
-| `src/onsite_review/` | 第 6 天现场双轮研判与取帧演示服务 | 音视频（B） |
-| `src/history_trace/` | 第二周联调：历史溯源 MCP、规则版本、发布记录、评测清单、回归 | 音视频（B） |
-| `src/eval/` | **统一评测清单与指标**：18 条清单（主案例 6 + 感知集 12）、自动生成的指标报表 | 音视频（B） |
-| `src/nexent_handoff/` | Nexent 联调交接：D1 冒烟服务、D2 巡检取证服务与 Skill | Nexent（A） |
-| `src/neo4j_validation/` | 图谱取证验证：事件→图谱记录、原片播放服务 | 数据图谱（C） |
-| `data/archives/` | C 侧模拟档案：SOP 两版（`SOP_v*.docx`）、设备台账、工单、整改、来源清单与编码映射表 | 数据图谱（C） |
-| `data/graph/` | 图谱导入与验证查询：`*.cypher`（最小图谱 + 增量更新流程） | 数据图谱（C） |
-| `data/knowledge_base/` | 供 Nexent 上传的纯文本版档案（6 份 `.md`） | 数据图谱（C） |
-| `scripts/` | C 侧生成器：档案 / Cypher / 知识库文本版 | 数据图谱（C） |
-| `docs/` | 实施方案、里程碑、数据集说明、图谱与知识库操作说明、交接文档 | A/B/C |
-| `evidence/` | `day3-integration/` 第 3–5 天联调快照、`day3-acceptance/` 单机演示验收原始记录 | A/B/C |
-| `deliverables/prelim/` | 初赛提交包：开发设计文档、Nexent 配置与复测材料、复现快照 | A |
-| `tests/` | 跨模块测试（`pytest tests`） | 音视频（B） |
-| `datasets/` | 原始数据（不入库，见 [`docs/DATASETS.md`](./docs/DATASETS.md)） | — |
-
-## 复跑
-
-### 1 视频最小链路（M1，纯 CPU，无模型）
-
-```powershell
-$env:PYTHONIOENCODING = 'utf-8'
-python src\video_pipeline\run_m1.py --require-review     # 清单 → 事件 → 回放 → 验收
-python src\video_pipeline\play.py --list                 # 列出事件
-python src\video_pipeline\play.py --event-id EVT-0_te21-001
-python -m pytest tests -q
+```
+factory-safety-agent/
+├── src/safety_agent/        产品代码（见上表）
+├── evaluation/              manifest.csv、scenarios/、reports/、assets/
+├── tools/                   数据与文档生成器
+├── data/
+│   ├── annotations/         samples.csv（区间/角色/复核）、camera_map.json、evaluation-lock.json
+│   ├── events/events.json   事件唯一真源
+│   ├── archives/            模拟档案（SOP/台账/工单/整改/许可/来源清单）+ archive.json
+│   ├── graph/               导入图谱、验证查询与增量更新流程的 Cypher
+│   ├── knowledge_base/      供知识库上传的纯文本档案
+│   └── sessions/            现场归档会话（含缺音频/缺画面分支）
+├── deploy/nexent/           Skill 与提示词
+├── docs/                    架构 / 契约 / 数据 / 评测 / 运维 / 分工
+├── tests/                   pytest 用例（67 项）
+├── deliverables/prelim/     初赛提交包
+├── datasets/                原始视频（不入库，见 docs/data.md）
+└── var/                     运行产物：frames、clips、runs、state（不入库）
 ```
 
-数据位置默认 `datasets/Video Dataset for Safe and Unsafe Behaviours/Safe and Unsafe
-Behaviours Dataset`，换机器时设 `DATASET_ROOT` 即可，代码无需改动。详见
-[src/video_pipeline/README.md](./src/video_pipeline/README.md)。
+## 快速开始
 
-### 1.1 评测清单与指标
-
-```powershell
-python src\eval\build_manifest.py        # 生成/校验 18 条统一清单（含 sha256）
-python src\eval\metrics.py               # 计算指标，写 src/eval/metrics.json 与 METRICS.md
-```
-
-指标按 `purpose` 分开报告：`main_case`（6 条，有区间与签字）与 `perception`
-（12 条，只有目录标签）。当前实测：解码 691/691、事件 URI 可解析 6/6、
-关键帧时间误差 p50 11.95 ms / max 21.7 ms、片段时长误差 p50 0.012 s。
-**召回率与误报率未测**——区间来自人工标注，用目录标签算召回等于循环论证，
-接入检测模型后按同一份清单重算。详见 [src/eval/README.md](./src/eval/README.md)。
-
-第 6–10 天缺口的验证脚本也都在 `src/eval/`：
+需要 Python 3.11+。安装依赖（`-e` 安装后可直接用 `safety-agent` 命令；不安装也可用
+`PYTHONPATH=src python -m safety_agent`）：
 
 ```powershell
-python src\eval\boundary_cases.py --degraded-only   # 遮挡/光照/噪声样例
-python src\eval\rule_version_cases.py               # 新旧规则版本对照
-python src\eval\failure_branches.py                 # 工具失败分支（7 类）
-python src\eval\noise_robustness.py                 # 信噪比 + 缺音频分支
-python src\eval\protocol_acceptance.py              # MCP 协议级验收
-python src\onsite_review\record_browser_evidence.py          # 真实浏览器双轮会话记录
+python -m pip install -e ".[dev]"
 ```
 
-### 2 D2 巡检取证服务（仅标准库）
+1. **构建证据产物**（视频清单 → 事件真源 → 片段映射）：
 
 ```powershell
-python src\nexent_handoff\d2\server.py --bind 127.0.0.1 --port 18082
+python -m safety_agent build          # 全量 691 段（纯 CPU，无模型）
 ```
 
-MCP 地址 `http://127.0.0.1:18082/mcp`，工具 `get_event_evidence`、
-`lookup_applicable_rule`、`get_work_order`、`get_permit`。三个用例见
-[src/nexent_handoff/README.md](./src/nexent_handoff/README.md)。
-
-### 3 图谱取证与原片播放（需本地 Neo4j）
+2. **启动统一服务**（HTTP API + MCP + 播放页，默认 `http://127.0.0.1:18080/`）：
 
 ```powershell
-$env:NEO4J_URI = 'bolt://127.0.0.1:7687'; $env:NEO4J_USER = 'neo4j'
-$env:NEO4J_PASSWORD = '<本地密码>'
-python src\neo4j_validation\sample_mcp.py
-python src\neo4j_validation\sample_video.py     # http://127.0.0.1:18084/play
+python -m safety_agent serve
+# 浏览器打开 http://127.0.0.1:18080/ ；MCP 地址 http://127.0.0.1:18080/mcp
 ```
 
-事件源默认读 `src/video_pipeline/out/events.json`（唯一真源），可用 `EVENTS_JSON` 覆盖。
-详见 [src/neo4j_validation/README.md](./src/neo4j_validation/README.md)。
+页面可直接完成两轮追问（如「为什么报警？」→「工单编号是 WO-20260310-01」）、历史溯源
+（「以前怎样整改」）、原片片段回放与 SOP 版本审核。
 
-### 4 第 4 天现场验收（需 funasr / Tesseract / ultralytics）
+3. **只查某个事件的原片与关键帧**：
 
-见 [src/onsite_acceptance/README.md](./src/onsite_acceptance/README.md)，路径由 `src/onsite_acceptance/paths.py` 的环境变量控制。
+```powershell
+python -m safety_agent play --list
+python -m safety_agent play --event-id EVT-0_te21-001
+```
 
-## 事件卡契约
+## 验证
 
-唯一真源是 `src/video_pipeline/out/events.json`（`schema_version` 1.1），关键约定：
+```powershell
+python -m pytest tests -q                       # 单元与接口回归
+python evaluation/build_manifest.py --check     # 18 条清单 sha256 校验
+python evaluation/scenarios/locate.py --require-review
+python evaluation/scenarios/rule_versions.py
+python evaluation/scenarios/boundary.py --degraded-only
+python evaluation/scenarios/noise_robustness.py
+python evaluation/scenarios/mcp_protocol.py
+python evaluation/scenarios/failure_branches.py
+python evaluation/scenarios/interaction.py
+python evaluation/metrics.py                    # 汇总指标 -> evaluation/reports/
+```
 
-- 时间一律用**原片时间**，`time_base=original_video`，派生片段记 `offset_from_original`；
-- `event_id` 形如 `EVT-<原样本ID>-<序号>`，重跑不漂移；
-- `video_uri` 用 `saferaw://<split>/<label_dir>/<file>`，与机器无关；
-- `evidence_status` 区分 `sufficient` / `insufficient` / `not_found` / `tool_failed`；
-- 画面可见事实（`facts`）与模型推断（`inferences`）分字段，`label_source` 标明标签来源；
-- `camera_id` / `area_id` / `device_id` 来自 [src/video_pipeline/camera_map.json](./src/video_pipeline/camera_map.json)，已确认。
+当前实测（2026-12-15，Windows 11 / 16 线程 / 纯 CPU）：解码 691/691、事件 URI 可解析
+6/6、关键帧时间误差 p50 11.95 ms / max 21.7 ms、片段时长误差 p50 0.012 s、回放导出
+p50 2487.2 ms、文本模式完整响应 195/180 ms。**召回率与误报率未测**（检测模型未接入，
+用目录标签算召回等于循环论证），首音时延与噪声下 ASR 准确率需真机复测。口径与明细见
+[docs/evaluation.md](./docs/evaluation.md) 与 `evaluation/reports/`。
 
-其他位置的 `events.json` 一律视为派生副本；需要新副本时从真源生成，不要手工维护。
+## 事件卡与接口
+
+事件真源是 `data/events/events.json`（`schema_version` 1.1），事件卡由真源 + 模拟档案
+推导，不手写第二份。字段约定、HTTP API 与 MCP 工具清单见
+[docs/contracts.md](./docs/contracts.md)；部署与环境变量见
+[docs/operations.md](./docs/operations.md)。
 
 ## 数据与合规
 
-- 原始视频、现场自录素材不入库；获取方式见 [docs/DATASETS.md](./docs/DATASETS.md) 与
-  [docs/下载说明.md](./docs/下载说明.md)。
-- 公开视频片段与模拟档案之间是**模拟关联**，不得表述为真实对应关系。
-- 设备台账、工单、整改记录与两版 SOP 均为独立生成的模拟材料。
+- 原始视频不随仓库分发：默认读取 `datasets/Video Dataset for Safe and Unsafe
+  Behaviours/Safe and Unsafe Behaviours Dataset`，换机器时设置
+  `SAFETY_AGENT_DATASET_ROOT`（兼容旧名 `DATASET_ROOT`）。
+- 视频来自公开数据集 Mendeley xjmtb22pff（CC BY 4.0，按官方数据卡）；正式提交前核对来源页。
+- 设备台账、工单、整改记录、作业许可与两版 SOP（及 v3 候选）均为独立生成的模拟材料。
 - 凭据只从环境变量读取，仓库内不保存密码。
+
+## 文档
+
+- [docs/architecture.md](./docs/architecture.md) — 系统设计、模块边界与数据流
+- [docs/contracts.md](./docs/contracts.md) — 事件卡 schema、HTTP API、MCP 工具、环境变量
+- [docs/data.md](./docs/data.md) — 数据集、标注与模拟档案
+- [docs/evaluation.md](./docs/evaluation.md) — 评测口径、场景与结果
+- [docs/operations.md](./docs/operations.md) — 安装、运行、Nexent 接入、故障排查
+- [docs/team.md](./docs/team.md) — 分工说明

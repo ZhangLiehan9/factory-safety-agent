@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-15T15:31:13",
+  "events_file": "data/events/events.json",
+  "inventory_file": "var/artifacts/video_inventory.json",
+  "checks": [
+    {
+      "name": "候选事件",
+      "ok": true,
+      "detail": "6 个"
+    },
+    {
+      "name": "视频解码",
+      "ok": true,
+      "detail": "691/691"
+    },
+    {
+      "name": "原片可定位",
+      "ok": true,
+      "detail": "全部可解析"
+    },
+    {
+      "name": "时间区间合法",
+      "ok": true,
+      "detail": "校验 6 条"
+    },
+    {
+      "name": "关键帧可用",
+      "ok": true,
+      "detail": "18/18"
+    },
+    {
+      "name": "可回放原片段",
+      "ok": true,
+      "detail": "6/6"
+    },
+    {
+      "name": "人工复核签字",
+      "ok": true,
+      "detail": "全部已确认"
+    },
+    {
+      "name": "机位区域编码",
+      "ok": true,
+      "detail": "全部已分配"
+    }
+  ],
+  "passed": true,
+  "problems": []
+}

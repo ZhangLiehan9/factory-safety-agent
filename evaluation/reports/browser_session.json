@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-14T18:53:39",
+  "audit_log": "var/runs/audit.jsonl",
+  "mode": "真实浏览器（VS Code 集成浏览器）+ 文字输入",
+  "what_was_verified": [
+    "页面加载、双轮提交、关键帧回显、会话 ID 保持",
+    "第二轮追问沿用第一轮事件与设备上下文",
+    "浏览器端 TTS 开始事件（firstAudio）可用于估算首音时延"
+  ],
+  "not_verified": [
+    "真机麦克风 / 现场噪声下的语音识别（当前环境无输入设备）",
+    "Nexent 平台侧联调（需在平台注册 MCP 并绑定 Skill）"
+  ],
+  "sessions": {
+    "4817f7e6988c45f5aeb72b93ff883e22": {
+      "session_id": "4817f7e6988c45f5aeb72b93ff883e22",
+      "event_id": "EVT-0_te21-001",
+      "source": "replay",
+      "mode": "text",
+      "turns": [
+        {
+          "turn": 1,
+          "text": "为什么报警？",
+          "reply": "原片显示人员沿绿色通道行走。模拟规程要求确认越界超过5秒，请复核连续画面。待人工复核。",
+          "missing": [
+            "confirmed_crossing",
+            "confirmed_crossing_duration"
+          ],
+          "source": "replay",
+          "original_ms": 4011.183407889386,
+          "camera_id": "CAM-A01",
+          "device_id": "DEV-A01",
+          "work_order_id": "WO-20260310-01",
+          "processing_ms": 5023.4,
+          "frame": "4817f7e6988c45f5aeb72b93ff883e22-1.jpg",
+          "browser_ready_ms": 5181,
+          "first_audio_ms": 12560
+        },
+        {
+          "turn": 2,
+          "text": "工单编号是 WO-20260310-01",
+          "reply": "编号与模拟工单一致，授权窗口为3月10日8至10时。缺少准确事发时刻，不能确认授权有效。原片显示人员沿绿色通道行走。模拟规程要求确认越界超过5秒，请复核连续画面。待人工复核。",
+          "missing": [
+            "confirmed_crossing",
+            "confirmed_crossing_duration",
+            "event_time"
+          ],
+          "source": "replay",
+          "original_ms": 4011.183407889386,
+          "camera_id": "CAM-A01",
+          "device_id": "DEV-A01",
+          "work_order_id": "WO-20260310-01",
+          "processing_ms": 3625.75,
+          "frame": "4817f7e6988c45f5aeb72b93ff883e22-2.jpg",
+          "browser_ready_ms": 3691,
+          "first_audio_ms": 3896
+        }
+      ]
+    }
+  },
+  "single_turn_sessions": {
+    "46316a5236cc4e13901afdbdacc6b30e": {
+      "session_id": "46316a5236cc4e13901afdbdacc6b30e",
+      "event_id": "EVT-0_te21-001",
+      "source": "replay",
+      "mode": "text",
+      "turns": [
+        {
+          "turn": 1,
+          "text": "?????",
+          "reply": "原片显示人员沿绿色通道行走。模拟规程要求确认越界超过5秒，请复核连续画面。待人工复核。",
+          "missing": [
+            "confirmed_crossing",
+            "confirmed_crossing_duration"
+          ],
+          "source": "replay",
+          "original_ms": 4011.183407889386,
+          "camera_id": "CAM-A01",
+          "device_id": "DEV-A01",
+          "work_order_id": "WO-20260310-01",
+          "processing_ms": 375.33,
+          "frame": "46316a5236cc4e13901afdbdacc6b30e-1.jpg"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "会话 4817f7e6988c45f5aeb72b93ff883e22 两轮均在同一 event_id=EVT-0_te21-001 下，第二轮沿用第一轮上下文",
+    "会话 46316a5236cc4e13901afdbdacc6b30e 只有 1 轮（单轮冒烟，不计入双轮验收）"
+  ],
+  "is_simulated_business_data": true
+}

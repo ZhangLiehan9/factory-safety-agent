@@ -1,8 +1,0 @@
-fastapi==0.159.1
-uvicorn==0.56.0
-opencv-python==5.0.0.93
-numpy==2.3.4
-httpx==0.29.0
-mcp==1.30.0
-pydantic==2.14.4
-starlette==1.10.0

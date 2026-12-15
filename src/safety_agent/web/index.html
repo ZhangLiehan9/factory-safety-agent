@@ -1,0 +1,104 @@
+<!doctype html><meta charset=utf-8><title>车间安全 · 现场研判与溯源</title>
+<style>body{max-width:900px;margin:4vh auto;background:#102431;color:#eef6fb;font:17px/1.7 system-ui}button,input,select{padding:10px;border-radius:6px;border:0;margin:5px;font-size:16px}button{background:#72e3cd;cursor:pointer}video,img{max-width:47%}article{background:#19384a;padding:18px;margin:10px;white-space:pre-wrap}small{color:#9ed7ef}details{background:#152f3f;padding:12px;margin:10px}a{color:#72e3cd}</style>
+<h1>车间安全 · 现场研判与溯源</h1>
+<small>模拟档案 · 语音识别可能由浏览器云服务处理。提交后本机保存转写和关键帧。请仅使用获准的测试素材。</small>
+<p>
+<select id="evt"><option>EVT-0_te21-001</option><option>EVT-0_te23-001</option><option>EVT-4_te5-001</option><option>EVT-4_te6-001</option><option>EVT-0_te29-001</option><option>EVT-0_te16-001</option></select>
+<button onclick="location.reload()">新建会话</button>
+<button id="cam">开启摄像头</button>
+<p><video autoplay muted playsinline></video><img id="pic">
+<p><input id="q" size="35" value="为什么报警？"><button id="send">提交</button><button id="talk">中文语音提问</button>
+<button onclick="$('q').value='工单编号是 WO-20260310-01'">填入主案工单</button>
+<button onclick="$('q').value='开始巡检';$('send').click()">巡检</button>
+<button onclick="$('q').value='以前怎样整改';$('send').click()">历史溯源</button>
+<div id="msg"></div><small id="session"></small>
+<section></section>
+<h3>历史溯源</h3><div id="hits"></div><video id="player" controls hidden style="max-width:100%"></video>
+<details><summary>知识维护 · 模拟 SOP</summary>
+<a href="/api/sop/2" target="_blank">查看 v2</a>
+<input id="upload" type=file accept=".md"><button onclick="diff()">比较新版（默认 v3）</button>
+<pre style="white-space:pre-wrap" id="changes"></pre>
+<input id="actor" placeholder="审核人"><input id="reason" placeholder="审核理由">
+<select id="decision"><option>修改退回</option><option>拒绝</option><option>接受</option></select>
+<button onclick="approve()">记录决定（接受即发布）</button><button onclick="versions()">版本回归</button>
+<pre style="white-space:pre-wrap" id="audit"></pre></details>
+<script>
+const $=id=>document.getElementById(id),v=document.querySelector('video')
+let sid='',stream,lastDoc=''
+$('cam').onclick=async()=>{
+ try{
+ if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').textContent='开启摄像头';return}
+ stream=await navigator.mediaDevices.getUserMedia({video:true});v.srcObject=stream;$('cam').textContent='关闭摄像头'
+ }catch(e){$('msg').textContent='摄像头不可用，当前使用原片演示'}
+}
+function capture(){
+ let image=null
+ if(stream && v.videoWidth){
+ let c=document.createElement('canvas');c.width=640;c.height=640*v.videoHeight/v.videoWidth
+ c.getContext('2d').drawImage(v,0,0,c.width,c.height);image=c.toDataURL('image/jpeg').split(',')[1]}
+ return {image,at:Date.now(),source:stream?'camera':'replay',ms:4000}
+}
+function busy(b){for(let k of ['send','talk','cam','evt'])$(k).disabled=b||k==='evt'&&!!sid}
+async function post(path,data){
+ let r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!r.ok)throw Error(await r.text());return r.json()}
+function showHistory(r){
+ $('hits').replaceChildren()
+ if(!r.history)return
+ for(let x of r.history.items||[]){
+  let el=document.createElement('button')
+  el.textContent=x.kind+' · '+x.id+' · '+x.asset+' '+x.start+'–'+x.end+'秒 · '+x.clause+(x.available?'':'  缺视频')
+  el.disabled=!x.available
+  el.onclick=()=>{let p=$('player');p.hidden=false;p.src='/api/clip/'+x.asset+'#t='+x.start+','+x.end
+   p.ontimeupdate=()=>{if(p.currentTime>=x.end)p.pause()}
+   p.play().catch(()=>{$('msg').textContent='浏览器解码失败，请检查原片'})}
+  $('hits').append(el)
+ }
+}
+async function submit(start,frame,end,mode){
+ busy(true)
+ try{
+ let text=$('q').value,asr=Date.now()
+ let r=await post('/api/ask',{sid,event:$('evt').value,start,end,mode,text,...frame})
+ sid=r.sid;$('session').textContent='会话 '+sid
+ if(r.route==='历史溯源'){
+  showHistory(r)
+  let a=document.createElement('article');a.textContent='第 '+r.turn+' 轮 · '+text+'\n'+r.reply
+  document.querySelector('section').prepend(a)
+ }else{
+  showHistory({})
+  $('msg').textContent=r.source==='camera'?'现场关键帧 · 待确认':r.source==='replay'?'原片演示 · '+r.original_ms+' ms':'缺少画面'
+  if(r.frame)$('pic').src='/api/frame/'+sid+'?n='+r.turn;else $('pic').removeAttribute('src')
+  let a=document.createElement('article')
+  a.textContent='第 '+r.turn+' 轮 · '+text+'\n'+r.reply+'\n'+r.card.camera_id+' · '+(r.card.device_id||'设备待确认')+' · SOP '+r.rule.version+' '+r.rule.clause+' · '+(r.card.work_order_id||'无工单')+'\n待核验 '+r.missing.join(' / ')
+  document.querySelector('section').prepend(a)
+ }
+ let t={sid,turn:r.turn,end,asr,ready:Date.now()}
+ await post('/api/timing',t)
+ if(window.speechSynthesis){
+ speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(r.reply);u.lang='zh-CN'
+ u.onstart=()=>post('/api/timing',{...t,firstAudio:Date.now()})
+ u.onerror=()=>post('/api/timing',{...t,tts:'failed'})
+ speechSynthesis.speak(u)}
+ }catch(e){$('msg').textContent=e.message}finally{busy(false)}
+}
+$('send').onclick=()=>submit(Date.now(),capture(),Date.now(),'text')
+$('talk').onclick=()=>{
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!R){$('msg').textContent='此浏览器无语音识别，请使用文字';return}
+ window.speechSynthesis?.cancel()
+ let rec=new R(),start=Date.now(),frame=capture(),end,done=false
+ rec.lang='zh-CN'
+ rec.onspeechstart=()=>{start=Date.now();frame=capture()}
+ rec.onspeechend=()=>end=Date.now()
+ rec.onresult=e=>{done=true;$('q').value=e.results[0][0].transcript;submit(start,frame,end||Date.now(),'voice')}
+ rec.onerror=e=>$('msg').textContent='识别失败，请重试或输入文字 '+e.error
+ rec.onend=()=>{if(!done)busy(false)}
+ rec.start();busy(true);$('msg').textContent='正在听，请说话…'
+}
+async function diff(){
+ let f=$('upload').files[0];lastDoc=f?await f.text():await (await fetch('/api/sop/3')).text()
+ $('changes').textContent=JSON.stringify(await post('/api/review',{document:lastDoc}),null,2)}
+async function approve(){try{await post('/api/review',{document:lastDoc,actor:$('actor').value,reason:$('reason').value,decision:$('decision').value});versions()}catch(e){$('audit').textContent=e.message}}
+async function versions(){$('audit').textContent=JSON.stringify(await (await fetch('/api/versions')).json(),null,2)}
+</script>
