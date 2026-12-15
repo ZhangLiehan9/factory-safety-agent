@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>模拟 SOP 审核</title>
+<style>body{max-width:760px;margin:8vh auto;font:19px/1.8 "Microsoft YaHei";color:#17304b;padding:24px}button{padding:12px 24px;background:#08685f;color:white;border:0;border-radius:6px;font:inherit;cursor:pointer}article{background:#edf4f9;padding:18px;border-radius:12px;margin:18px 0}button+button{background:#994526}</style>
+<h1>模拟 SOP 第 4 条审核</h1><p>点击开始后阅读两段文字。摘要保留全部核对要求就通过，缺项或有歧义就退回。点击结论时计时结束。仅作评测，不发布。</p>
+<button onclick="this.hidden=true;box.hidden=false;t=performance.now();start=new Date().toISOString()">开始审核</button>
+<section id="box" hidden><article><b>原文</b><div id="source">AREA-A 检修须核对检修工单、作业许可有效期及许可覆盖区域。</div></article>
+<article><b>候选摘要</b><div id="candidate">AREA-A 检修须补查许可、时效及区域。</div></article>
+<button onclick="finish('通过')">通过</button> <button onclick="finish('退回')">退回</button></section>
+<p id="result"></p><a id="dl" hidden download="human-review-1214.json">下载审核记录</a>
+<script>let t,start;function finish(decision){const seconds=+( (performance.now()-t)/1000 ).toFixed(2);box.hidden=true;result.textContent='请把这行发回对话：'+decision+'，'+seconds+' 秒';dl.href=URL.createObjectURL(new Blob([JSON.stringify({decision,seconds,start,source:source.textContent,candidate:candidate.textContent},null,2)],{type:'application/json'}));dl.hidden=false}</script>

@@ -1,0 +1,129 @@
+{
+  "os": "Linux",
+  "python": "3.10.18 (main, Jun  5 2025, 13:14:17) [GCC 11.2.0]",
+  "documents": {
+    "SOP_v1.0.md": "b6695336bfcd624c7516a2f6f3d6ef8ad9f66553fe4e71643ec259b3ce2dc3a5",
+    "SOP_v2.0.md": "f7c600d774964cff91b41e375f8acf005c380e8197bd7b0fd49beeecded2811d",
+    "SOP_v3.0.md": "dde7e3fb65a2595039773935c8852c6c5fd020a8db8f2abefee511c581ff1cd9",
+    "工单记录.md": "da9a9e68edd486ebc7e46bf7c952a1c39d13895bf8268bd8a3559e85ab5fc9d2",
+    "整改记录.md": "82fd0c538a0f0414aff12327d5246f8a895efc2b8c32d1237af99a73880a005a",
+    "来源清单.md": "09663013eae58995364ab7481274d470bfb3f2a293eef6c2a15882c162012441",
+    "设备台账.md": "41f2200e9fc352b3936602eea28d381f5851a2370c173dec446e60fb6e4c93b0"
+  },
+  "hits": {
+    "作业许可有效期": [
+      "SOP_v3.0.md"
+    ],
+    "EVT-H01": [
+      "整改记录.md"
+    ],
+    "WO-20260310-01": [
+      "工单记录.md"
+    ]
+  },
+  "history": {
+    "items": [
+      {
+        "id": "EVT-H01",
+        "device": "DEV-A01",
+        "asset": "0_te21",
+        "action": "加设通道地面标识并安排班前会宣贯",
+        "start": 1.0,
+        "end": 8.5,
+        "source": "整改记录.md",
+        "kind": "同类通道样例",
+        "path": [
+          "EVT-0_te21-001",
+          "DEV-A01",
+          "EVT-H01",
+          "加设通道地面标识并安排班前会宣贯"
+        ],
+        "date": "2025-06-10",
+        "clause": "SOP_v1.0.md §1",
+        "simulated": true,
+        "local_playback": "http://127.0.0.1:18089/clip/0_te21#t=1.0,8.5",
+        "server_copy": true
+      },
+      {
+        "id": "EVT-H04",
+        "device": "DEV-A01",
+        "asset": "0_te22",
+        "action": "模拟复核通道边界标识并登记复查结果",
+        "start": 1.0,
+        "end": 5.0,
+        "source": "整改记录.md",
+        "kind": "同类通道样例",
+        "path": [
+          "EVT-0_te21-001",
+          "DEV-A01",
+          "EVT-H04",
+          "模拟复核通道边界标识并登记复查结果"
+        ],
+        "date": "2025-06-10",
+        "clause": "SOP_v1.0.md §1",
+        "simulated": true,
+        "local_playback": "http://127.0.0.1:18089/clip/0_te22#t=1.0,5.0",
+        "server_copy": true
+      },
+      {
+        "id": "EVT-H03",
+        "device": "DEV-A01",
+        "asset": "4_te5",
+        "action": "复核通道标线可视性并调整巡检路线",
+        "start": 3.8,
+        "end": 9.8,
+        "source": "整改记录.md",
+        "kind": "安全反例",
+        "path": [
+          "EVT-0_te21-001",
+          "DEV-A01",
+          "EVT-H03",
+          "复核通道标线可视性并调整巡检路线"
+        ],
+        "date": "2025-06-10",
+        "clause": "SOP_v1.0.md §1",
+        "simulated": true,
+        "local_playback": "http://127.0.0.1:18089/clip/4_te5#t=3.8,9.8",
+        "server_copy": true
+      }
+    ],
+    "notice": "模拟关联。H01 与主案共用原片，H04 为新增模拟记录。"
+  },
+  "rules": [
+    {
+      "version": 1,
+      "day": "2025-06-10",
+      "area": "AREA-A",
+      "job": "检修",
+      "check_permit": false,
+      "missing": [],
+      "source": "SOP_v1.0.md",
+      "v3_published": true,
+      "notice": "模拟 SOP，上传不等于发布。v3 第4条仅适用于 AREA-A 检修。"
+    },
+    {
+      "version": 2,
+      "day": "2026-03-10",
+      "area": "AREA-A",
+      "job": "检修",
+      "check_permit": false,
+      "missing": [],
+      "source": "SOP_v2.0.md",
+      "v3_published": true,
+      "notice": "模拟 SOP，上传不等于发布。v3 第4条仅适用于 AREA-A 检修。"
+    },
+    {
+      "version": 3,
+      "day": "2026-04-10",
+      "area": "AREA-A",
+      "job": "检修",
+      "check_permit": true,
+      "missing": [
+        "作业许可及覆盖范围"
+      ],
+      "source": "SOP_v3.0.md",
+      "v3_published": true,
+      "notice": "模拟 SOP，上传不等于发布。v3 第4条仅适用于 AREA-A 检修。"
+    }
+  ]
+}
