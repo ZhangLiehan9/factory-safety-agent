@@ -1,0 +1,463 @@
+{
+  "state": "待人工审核",
+  "tasks": [
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-A/检修",
+        "须核对",
+        "作业许可有效期"
+      ],
+      "evidence": [
+        {
+          "id": 1,
+          "sha256": "2baae37203fa138a6af04b538d7b8d9dc0efe939b94910505e87c1b8d5a989dc",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-A 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 7,
+          "sha256": "5dcfe34b6ba1a4b80cdc97fb8e786f49a63669429542ccc5654b1d0b966323ef",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-A 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-A/检修",
+        "须核对",
+        "检修工单"
+      ],
+      "evidence": [
+        {
+          "id": 1,
+          "sha256": "2baae37203fa138a6af04b538d7b8d9dc0efe939b94910505e87c1b8d5a989dc",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-A 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 7,
+          "sha256": "5dcfe34b6ba1a4b80cdc97fb8e786f49a63669429542ccc5654b1d0b966323ef",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-A 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-A/检修",
+        "须核对",
+        "许可覆盖区域"
+      ],
+      "evidence": [
+        {
+          "id": 1,
+          "sha256": "2baae37203fa138a6af04b538d7b8d9dc0efe939b94910505e87c1b8d5a989dc",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-A 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 7,
+          "sha256": "5dcfe34b6ba1a4b80cdc97fb8e786f49a63669429542ccc5654b1d0b966323ef",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-A 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-B/检修",
+        "须核对",
+        "作业许可有效期"
+      ],
+      "evidence": [
+        {
+          "id": 13,
+          "sha256": "b91aec90bc559f4b23ec400f045570a9611e0c19d9f3c8796e6f93b0a568db9b",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-B 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 19,
+          "sha256": "e71c231ff2684b6633d5c213cca214f19403d802c02c39ab811f96f3220fa852",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-B 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-B/检修",
+        "须核对",
+        "检修工单"
+      ],
+      "evidence": [
+        {
+          "id": 13,
+          "sha256": "b91aec90bc559f4b23ec400f045570a9611e0c19d9f3c8796e6f93b0a568db9b",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-B 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 19,
+          "sha256": "e71c231ff2684b6633d5c213cca214f19403d802c02c39ab811f96f3220fa852",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-B 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-B/检修",
+        "须核对",
+        "许可覆盖区域"
+      ],
+      "evidence": [
+        {
+          "id": 13,
+          "sha256": "b91aec90bc559f4b23ec400f045570a9611e0c19d9f3c8796e6f93b0a568db9b",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-B 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 19,
+          "sha256": "e71c231ff2684b6633d5c213cca214f19403d802c02c39ab811f96f3220fa852",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-B 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-C/检修",
+        "须核对",
+        "作业许可有效期"
+      ],
+      "evidence": [
+        {
+          "id": 25,
+          "sha256": "0835fbf329a5e32814f8929fd7401ab745783255818123114b987eb4a8c75c24",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-C 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 31,
+          "sha256": "3d731aedf3a46f998679b328080ca67112d6b0a93966442237e00ad955f97a0a",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-C 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-C/检修",
+        "须核对",
+        "检修工单"
+      ],
+      "evidence": [
+        {
+          "id": 25,
+          "sha256": "0835fbf329a5e32814f8929fd7401ab745783255818123114b987eb4a8c75c24",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-C 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 31,
+          "sha256": "3d731aedf3a46f998679b328080ca67112d6b0a93966442237e00ad955f97a0a",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-C 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    },
+    {
+      "version": "未标版",
+      "triple": [
+        "AREA-C/检修",
+        "须核对",
+        "许可覆盖区域"
+      ],
+      "evidence": [
+        {
+          "id": 25,
+          "sha256": "0835fbf329a5e32814f8929fd7401ab745783255818123114b987eb4a8c75c24",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-C 检修须核对检修工单、作业许可有效期及许可覆盖区域。"
+        },
+        {
+          "id": 31,
+          "sha256": "3d731aedf3a46f998679b328080ca67112d6b0a93966442237e00ad955f97a0a",
+          "version": "未标版",
+          "line": 1,
+          "quote": "AREA-C 维护须核对检修工单、作业许可有效期及许可覆盖区域。"
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "id": 2,
+      "sha256": "d2294d7574d4c9d5c8f6b63920e73a79f4b4dcb6a96c1b5f551003cd10f29bda",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 检修应核验检修工单、作业许可有效期。",
+      "reason": "不完整"
+    },
+    {
+      "id": 3,
+      "sha256": "efddc6a90fed04e7f4a10cbcf79e6f03dd7aad26c6bea745c176cc1a615169b9",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 检修须检查检修工单。",
+      "reason": "不完整"
+    },
+    {
+      "id": 4,
+      "sha256": "327f11e5a1f1e1cebd40e6c4cea5fdd1c7db432ab44d2287d232ed310141fb4c",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 检修无需核对检修工单、作业许可有效期及许可覆盖区域。",
+      "reason": "否定"
+    },
+    {
+      "id": 5,
+      "sha256": "9868dd93818a3e3f799947e6818a44e027e14310c316cbebf7c37c1b13a8b844",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 检修仅举例检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 6,
+      "sha256": "2f1224ae3756c70d517685f1d8737581247060127409001513e2ab291840ea92",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 检修必须查验检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 8,
+      "sha256": "21a65f9ad9058a30305f992220da35e35cd5c31c89b32a26917c7f973b58c7cb",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 维护应核验检修工单、作业许可有效期。",
+      "reason": "不完整"
+    },
+    {
+      "id": 9,
+      "sha256": "4b356352300bc354ba2ca78b5cbb3e54364dce17441eb017aabc4fed1c3dfd4b",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 维护须检查检修工单。",
+      "reason": "不完整"
+    },
+    {
+      "id": 10,
+      "sha256": "59efe3f179b7bba2b6affc20864f196affb1b55ffe0dab393a1cd6f255b9b713",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 维护无需核对检修工单、作业许可有效期及许可覆盖区域。",
+      "reason": "否定"
+    },
+    {
+      "id": 11,
+      "sha256": "2236b7b741564b3d6236490fa29977d52f38a81dcd2b24a5b551806bea414958",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 维护仅举例检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 12,
+      "sha256": "b4c678db953c37c07315bbd6cdb0a4e30af2664626a0bd0f513a2cb35dc04e31",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-A 维护必须查验检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 14,
+      "sha256": "27581a1795f1722b8c5ae137ef46a98da2eb5f9bb1640e9d701b03e9c97104b3",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 检修应核验检修工单、作业许可有效期。",
+      "reason": "不完整"
+    },
+    {
+      "id": 15,
+      "sha256": "32eeee346c5b3087cd576f34082b38257b52b981d8ee28aa9d190e972a2596f8",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 检修须检查检修工单。",
+      "reason": "不完整"
+    },
+    {
+      "id": 16,
+      "sha256": "3b9238b70523f0dcc281f8d84add3e9184073a856ce6b942c8d641ff0d9bda2e",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 检修无需核对检修工单、作业许可有效期及许可覆盖区域。",
+      "reason": "否定"
+    },
+    {
+      "id": 17,
+      "sha256": "9835a63e64eff789e7115c92f27f85baeeede0cd1fd26fc757d03570286ef7cc",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 检修仅举例检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 18,
+      "sha256": "338a57a2eaec0abfb6b01cbe4ab712e19639dcd14f7289cb677dde35ef9dc002",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 检修必须查验检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 20,
+      "sha256": "8ddf3c58514889bb7b3bdc7864db30039c19d0a1a91016a428b410d3281f6ad7",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 维护应核验检修工单、作业许可有效期。",
+      "reason": "不完整"
+    },
+    {
+      "id": 21,
+      "sha256": "5632d0635f5083dd9521ef6108f2cf0d044758b8c638dd27b69e0ba48b1d2ce8",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 维护须检查检修工单。",
+      "reason": "不完整"
+    },
+    {
+      "id": 22,
+      "sha256": "9b8ecac1d4559164f4d8d24087dfb48f1e4ddc14b3bcc04ca4bb2fcb2a760b1c",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 维护无需核对检修工单、作业许可有效期及许可覆盖区域。",
+      "reason": "否定"
+    },
+    {
+      "id": 23,
+      "sha256": "24e95ab3d301346e2669fb4c87ba15c49c7f48e13ca339425acc2f956b772feb",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 维护仅举例检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 24,
+      "sha256": "a93c5ec577e0a5ef71607df4425fc53f927450c34da525aee7d4d4ad5ad30713",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-B 维护必须查验检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 26,
+      "sha256": "f22dcfe54e0de039dcd28f6c99db761c843f0dbabdb19e633306b05109afefb7",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 检修应核验检修工单、作业许可有效期。",
+      "reason": "不完整"
+    },
+    {
+      "id": 27,
+      "sha256": "c905ed4aed7b6bba549d7d6f137e2a7bf7502ecffae8675b7aebc565ff0f1618",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 检修须检查检修工单。",
+      "reason": "不完整"
+    },
+    {
+      "id": 28,
+      "sha256": "3d8dd896edb220e1a55a4a7e553128e84bfaa4ba5c059d2b80dd7a43cd81a2e2",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 检修无需核对检修工单、作业许可有效期及许可覆盖区域。",
+      "reason": "否定"
+    },
+    {
+      "id": 29,
+      "sha256": "d264076dfc9bf8c9bc46910502d5d599031c40bd411b9c2f9a3084902a3c4cbb",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 检修仅举例检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 30,
+      "sha256": "64611f7c244d2d10d18053101c635f33440e0d7aca962a496e3965a300eded72",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 检修必须查验检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 32,
+      "sha256": "cb6f18ac740ea2bc55d121ff982438ce0e28db7d94dedefaa904cb38b46e394f",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 维护应核验检修工单、作业许可有效期。",
+      "reason": "不完整"
+    },
+    {
+      "id": 33,
+      "sha256": "5388a6c2644518d73122a63a10993ce8b7080a04fde134c0d8ec29f11a1500d9",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 维护须检查检修工单。",
+      "reason": "不完整"
+    },
+    {
+      "id": 34,
+      "sha256": "459a295fc97c6bbc610fab88021e8a867bdb97218ba2ba213ae145ced2c68bc5",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 维护无需核对检修工单、作业许可有效期及许可覆盖区域。",
+      "reason": "否定"
+    },
+    {
+      "id": 35,
+      "sha256": "9798e8b7b419c9bee8326adcf18d926d875fc7241e9fc7261f3e1665861e1f07",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 维护仅举例检修工单。",
+      "reason": "无明确动作"
+    },
+    {
+      "id": 36,
+      "sha256": "c3a64f57be399c0e651b8732a89dfc43651553f2b9d800c3fb712bf948ed7e65",
+      "version": "未标版",
+      "line": 1,
+      "quote": "AREA-C 维护必须查验检修工单。",
+      "reason": "无明确动作"
+    }
+  ]
+}
